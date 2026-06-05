@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog UX Revamp to Increase Engagement — Martina Vasconez</title>
+<meta name="description" content="How I redesigned a recruiting blog to improve engagement, increase time on page by 63%, and drive a 5x improvement in click-through rate." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body { background: #fff; color: #111; }
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 32px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat:nth-child(2) { padding-left: 32px; }
+  .cs-stat:last-child { border-right: none; padding-left: 32px; }
+  .cs-stat-value { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 18px; line-height: 1.2; }
+  .cs-prose h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #111; margin: 40px 0 14px; line-height: 1.3; }
+  .cs-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 36px 0; font-size: 16px; line-height: 1.7; color: #333; font-style: italic; }
+
+  /* Before / after comparison */
+  .cs-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0 48px; }
+  .cs-compare-card { border-radius: 12px; padding: 24px; }
+  .cs-compare-card.before { background: #f7f7f5; border: 1px solid #e8e8e8; }
+  .cs-compare-card.after { background: #111; }
+  .cs-compare-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+  .cs-compare-card.before .cs-compare-label { color: #888; }
+  .cs-compare-card.after .cs-compare-label { color: #c6ff33; }
+  .cs-compare-list { list-style: none; padding: 0; margin: 0; }
+  .cs-compare-list li { font-size: 14px; line-height: 1.5; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .cs-compare-card.after .cs-compare-list li { color: rgba(255,255,255,0.85) !important; border-bottom-color: rgba(255,255,255,0.08); }
+  .cs-compare-card.before .cs-compare-list li { color: #555; }
+  .cs-compare-list li:last-child { border-bottom: none; }
+
+  .cs-results-dark { background: #111; border-radius: 16px; padding: 40px; margin: 56px 0; }
+  .cs-results-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .cs-results-list { list-style: none; padding: 0; margin: 0; }
+  .cs-results-list li { padding: 12px 0 12px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff !important; font-size: 16px; line-height: 1.5; }
+  .cs-results-list li:last-child { border-bottom: none; }
+  .cs-results-list li::before { content: "→"; position: absolute; left: 0; color: #c6ff33 !important; font-size: 14px; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 24px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+    .cs-comparison { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+function ProjectBlogUX() {
+  const moreProjects = (window.PROJECTS || [])
+    .filter(p => p.id !== 'blog' && (p.caseStudyUrl || p.caseStudy))
+    .slice(0, 3);
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Project</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag-secondary">Website</span>
+            <span className="cs-tag-secondary">UX</span>
+            <span className="cs-tag-secondary">Content</span>
+            <span className="cs-read-time">5 min read</span>
+          </div>
+          <h1 className="cs-title">
+            Blog UX Revamp to <span className="cs-title-accent">Increase Engagement</span>
+          </h1>
+          <p className="cs-subtitle">
+            The blog was attracting traffic but not doing enough with it. The issue was not getting people there. The issue was what happened after they arrived.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">+63<em>%</em></div>
+          <div className="cs-stat-label">Time on page</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">5<em>x</em></div>
+          <div className="cs-stat-label">Click-through rate</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">A/B<em> tested</em></div>
+          <div className="cs-stat-label">Validated before full rollout</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            A recruiting blog had useful content but a page structure that was making it hard for visitors to stay engaged or take action. I redesigned the blog experience in coordination with a UX designer, improving hierarchy, article previews, navigation, and adding a persistent CTA. A/B testing validated the changes before rollout: 63% more time on page, 5x CTR improvement.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+
+          <h2>The Situation</h2>
+          <p>
+            A recruiting and career content site had a blog that was attracting traffic, but the experience was not doing enough with that attention. People were landing on articles, but the layout made it harder to keep them engaged, move them through related content, or guide them toward the next action.
+          </p>
+          <div className="cs-callout">
+            The main issue was not traffic. The issue was what happened after someone arrived.
+          </div>
+
+          <h2>Before and After</h2>
+
+          <div className="cs-comparison">
+            <div className="cs-compare-card before">
+              <div className="cs-compare-label">Before</div>
+              <ul className="cs-compare-list">
+                <li>Traditional article layout with limited visual hierarchy</li>
+                <li>Few pathways into related content</li>
+                <li>No persistent CTA visible while scrolling</li>
+                <li>Content felt like a passive archive</li>
+                <li>Users had to work to find the next useful article</li>
+              </ul>
+            </div>
+            <div className="cs-compare-card after">
+              <div className="cs-compare-label">After</div>
+              <ul className="cs-compare-list">
+                <li>Stronger content structure with clear sections</li>
+                <li>Improved article previews easier to scan</li>
+                <li>Persistent "Hire Talent" CTA visible throughout</li>
+                <li>Blog felt like an active part of the site journey</li>
+                <li>Natural flow between articles and related content</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Coordinated With a UX Designer</h3>
+          <p>
+            The redesign was not handled as a simple visual refresh. The work was designed and coordinated with a specialized UX designer so the page improvements were based on user behavior, not just aesthetics. The process focused on how users moved through the page, what they noticed first, where they might drop off, and what actions should remain visible while they browsed.
+          </p>
+
+          <h3>Improved Content Hierarchy</h3>
+          <p>
+            Headlines became clearer. Article cards were easier to scan. Content sections were organized in a way that helped users find relevant posts faster. The redesign also improved page flow so users could move from one article to another without needing to work too hard to find the next useful piece.
+          </p>
+          <p>
+            This mattered because blog visitors often arrive from search, social, or referral traffic. They may not know the brand yet, so the page needs to help them understand what the site offers quickly.
+          </p>
+
+          <h3>Added a Persistent CTA</h3>
+          <p>
+            A visible "Hire Talent" CTA was added so users could take action without needing to scroll back to the top of the page. The CTA stayed present as users moved through the content, which made the next step easier to find without interrupting the reading experience.
+          </p>
+
+          <h3>Launched With A/B Testing</h3>
+          <p>
+            The redesign was launched with A/B testing in mind. The old blog and new blog experience were compared before a full rollout, which helped validate whether the new layout was actually improving engagement instead of just looking better. The test focused on engagement behavior, time on page, and click-through activity.
+          </p>
+
+          <div className="cs-results-dark">
+            <div className="cs-results-label">The Results</div>
+            <ul className="cs-results-list">
+              <li>Redesigned the blog UX to make the experience easier to browse and navigate</li>
+              <li>Coordinated the redesign with a specialized UX designer</li>
+              <li>Improved content hierarchy across article pages and blog previews</li>
+              <li>Added a visible CTA to guide users toward the next step</li>
+              <li>Launched A/B testing to compare the old blog against the new experience</li>
+              <li>Increased average time on blog pages by 63%</li>
+              <li>Increased click-through rate by 5x</li>
+              <li>Turned the blog from a passive content section into a stronger engagement and conversion asset</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More projects</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <ProjectBlogUX />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

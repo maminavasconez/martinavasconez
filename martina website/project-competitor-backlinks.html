@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stealing Competitors' Backlinks — Martina Vasconez</title>
+<meta name="description" content="How I built a scalable outreach system targeting competitor backlink profiles to acquire 200+ monthly links." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .proj-body { background: #fff; color: #111; }
+  
+  .proj-hero { padding: 100px 0 24px; }
+  .proj-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  
+  .proj-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .proj-crumb a { color: #888; text-decoration: none; }
+  .proj-crumb a:hover { color: #111; }
+  
+  .proj-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .proj-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .proj-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  
+  .proj-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .proj-title-accent { color: var(--violet); }
+  .proj-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  
+  .proj-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: center; gap: 60px; border-bottom: 1px solid #e8e8e8; margin-top: 20px; }
+  .proj-stat { padding: 24px 0; text-align: center; }
+  .proj-stat:first-child { padding-left: 0; }
+  .proj-stat:last-child { border-right: none; }
+  .proj-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .proj-stat-value em { font-style: normal; color: var(--violet); }
+  .proj-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; line-height: 1.4; }
+  
+  .proj-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  
+  .proj-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .proj-prose p { margin-bottom: 22px; }
+  .proj-prose h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 18px; line-height: 1.2; }
+  .proj-prose h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #111; margin: 40px 0 14px; line-height: 1.3; }
+  
+  .proj-prose ul { padding-left: 0; margin-bottom: 24px; list-style: none; }
+  .proj-prose ul li { padding: 11px 0 11px 28px; border-bottom: 1px solid #f0f0f0; position: relative; color: #222; font-size: 17px; line-height: 1.6; }
+  .proj-prose ul li:first-child { border-top: 1px solid #f0f0f0; }
+  .proj-prose ul li::before { content: "->"; position: absolute; left: 0; color: var(--violet); font-size: 14px; }
+  
+  .proj-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 36px 0; font-size: 16px; line-height: 1.7; color: #333; }
+  
+  /* Process steps */
+  .proj-steps { display: grid; grid-template-columns: 1fr; gap: 0; margin: 32px 0 40px; }
+  .proj-step { display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid #e8e8e8; }
+  .proj-step:last-child { border-bottom: none; }
+  .proj-step-num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #fff; background: #111; padding: 6px 10px; border-radius: 6px; height: fit-content; flex-shrink: 0; white-space: nowrap; }
+  .proj-step-title { font-size: 17px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .proj-step-body { font-size: 15px; line-height: 1.65; color: #555; }
+  
+  /* Placement types */
+  .proj-placements { background: #111; border-radius: 16px; padding: 40px; margin: 40px 0; }
+  .proj-placements-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .proj-placements-list { list-style: none; padding: 0; margin: 0; }
+  .proj-placements-list li { padding: 16px 0 16px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff; font-size: 15px; line-height: 1.65; }
+  .proj-placements-list li:last-child { border-bottom: none; }
+  .proj-placements-list li::before { content: "->"; position: absolute; left: 0; color: #c6ff33; font-size: 14px; top: 16px; }
+  .proj-placement-type { font-weight: 700; color: #fff; display: inline; }
+  
+  /* Learnings */
+  .proj-learnings { background: #f7f7f5; border-radius: 16px; padding: 40px; margin: 40px 0; }
+  .proj-learnings-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 24px; }
+  .proj-learnings-list { list-style: none; padding: 0; margin: 0; }
+  .proj-learnings-list li { padding: 16px 0 16px 28px; border-bottom: 1px solid #e8e8e8; position: relative; color: #333; font-size: 15px; line-height: 1.65; }
+  .proj-learnings-list li:last-child { border-bottom: none; }
+  .proj-learnings-list li::before { content: "->"; position: absolute; left: 0; color: var(--violet); font-size: 14px; top: 16px; }
+  .proj-learning-title { font-weight: 700; color: #111; display: inline; }
+  
+  .proj-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+  
+  .proj-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .proj-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .proj-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .proj-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .proj-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .proj-author-links { display: flex; gap: 16px; }
+  .proj-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .proj-author-links a:hover { text-decoration: underline; }
+  
+  .proj-more { margin: 80px 0 40px; }
+  .proj-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .proj-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .proj-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .proj-more-card:hover { transform: translateY(-3px); }
+  .proj-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .proj-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .proj-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  
+  .proj-return { display: flex; justify-content: center; padding: 0 0 100px; }
+  
+  @media (max-width: 720px) {
+    .proj-hero-inner, .proj-article { padding: 0 22px; }
+    .proj-stats { padding: 0 22px; grid-template-columns: repeat(2, 1fr); }
+    .proj-stat { padding: 20px 0; }
+    .proj-stat:nth-child(odd) { border-right: 1px solid #e8e8e8; padding-right: 16px; }
+    .proj-stat:nth-child(even) { border-right: none; padding-left: 16px; }
+    .proj-author { flex-direction: column; padding: 28px; }
+    .proj-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="proj-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+
+function ProjectCompetitorBacklinks() {
+  const moreProjects = (window.PROJECTS || []).filter((p) => !p.caseStudy && p.id !== 'competitor-backlinks').slice(0, 3);
+
+  const steps = [
+  {
+    num: "Step 1",
+    title: "Scrape competitor backlink profiles",
+    body: "Pulled full backlink exports from Ahrefs for each target competitor. The raw export includes every referring domain, the DR of each, organic traffic estimates, link type (dofollow vs. nofollow), anchor text, and the specific linking URL."
+  },
+  {
+    num: "Step 2",
+    title: "Clean the list",
+    body: "Applied Ahrefs' DR filter to remove low-authority domains. Cross-checked spam signals (low traffic, thin content, PBN patterns) to filter out remaining junk. Exported the cleaned list to Excel for further processing."
+  },
+  {
+    num: "Step 3",
+    title: "Deduplicate against existing backlinks",
+    body: "Cross-referenced the cleaned target list against the existing backlink portfolio. Any domain already linking to the site was removed to avoid wasted outreach and awkward duplicate pitches."
+  },
+  {
+    num: "Step 4",
+    title: "Categorize by industry",
+    body: "Remaining targets were tagged by vertical: HR and hiring, technology, business operations, education, and general business. Categorization enabled industry-specific angle selection for each outreach sequence."
+  },
+  {
+    num: "Step 5",
+    title: "Score, enrich, and personalize in Clay",
+    body: "Imported the segmented target list into Clay. From there, three things happened before a single email went out. First, ran an AI relevancy score against each domain. Second, enriched each record with content data by scraping the target site. Third, generated a unique pitch using that article content as input. Every contact got a first line that could only have been written for them."
+  },
+  {
+    num: "Step 6",
+    title: "Automate sending, tracking, and follow-ups in Instantly",
+    body: "Instantly handled sequence scheduling, sending, and reply tracking. The personalized fields from Clay came in as merge variables, so every email felt hand-written while running at scale. Follow-up timing was staggered by 5 and 10 days after the initial send."
+  }];
+
+
+  const placements = [
+  { type: "Thought leadership:", desc: " pitching original expert commentary to industry-specific publications relevant to each vertical. DR 40+. Link type: mix of DF and NF. Anchor text pointed to brand and product pages." },
+  { type: "Link insertion:", desc: " editorial additions to existing posts on relevant sites. Higher conversion rate due to lower barrier than new article placements." },
+  { type: "Guest article:", desc: " original content placed on third-party sites. Slower to produce but typically yielded dofollow links and stronger topical relevance signals." }];
+
+
+  const learnings = [
+  { title: "Competitor backlinks are pre-qualified targets.", text: " A site that linked to a competitor has already signaled willingness to link in the niche. Conversion rates on competitor backlink outreach consistently outperform cold prospect lists built from scratch." },
+  { title: "Quality filtering upfront saves time downstream.", text: " Removing low-DR and high-spam domains before segmentation and personalization means effort is concentrated on targets likely to convert. Running DR 40+ as the floor eliminated roughly 60% of raw exports but produced much better reply rates." },
+  { title: "Segmentation lifts reply rates.", text: " Industry-specific pitches outperform generic ones. A site covering HR topics responds better to an angle about workforce technology than a generic pitch." },
+  { title: "Clay turns volume into personalization.", text: " Scraping each site's own content and feeding it back into the pitch removes the tradeoff between scale and relevance. The AI finds the connection between what they published and what you offer." },
+  { title: "Track everything from day one.", text: " Logging type of post, DR, traffic, link type, anchor, and live URL made it possible to identify which verticals and post types converted best and refocus effort accordingly over time." }];
+
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="proj-hero">
+        <div className="proj-hero-inner">
+          <div className="proj-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Project</span>
+          </div>
+          <div className="proj-tag-row">
+            <span className="proj-tag">Project</span>
+            <span className="proj-tag-secondary">SEO</span>
+            <span className="proj-tag-secondary">Link Building</span>
+          </div>
+          <h1 className="proj-title">
+            Stealing <span className="proj-title-accent">Competitors' Backlinks</span>
+          </h1>
+          <p className="proj-subtitle">
+            How I built a scalable outreach system that targets competitor backlink profiles, automates enrichment and personalization in Clay, and sends at scale through Instantly to acquire 200+ monthly links.
+          </p>
+        </div>
+      </header>
+
+      <div className="proj-stats">
+        <div className="proj-stat">
+          <div className="proj-stat-value">200<em>+</em></div>
+          <div className="proj-stat-label">Monthly links acquired</div>
+        </div>
+        <div className="proj-stat">
+          <div className="proj-stat-value">5</div>
+          <div className="proj-stat-label">Industry verticals targeted</div>
+        </div>
+      </div>
+
+      <article className="proj-article">
+
+        <div className="proj-prose">
+
+          <h2>The Problem</h2>
+          <p>
+            Chasing random backlinks is a waste of time and budget. Generic link prospecting produces low-quality targets with poor conversion rates. The smarter approach is going after links that are already proven to work: sites that have linked to competitors are pre-qualified as willing to link in the niche.
+          </p>
+
+          <h2>The Goal</h2>
+          <p>
+            Build a scalable, repeatable outreach system targeting competitor backlink profiles: clean the raw list, remove low-quality domains, segment by industry, personalize the pitch, and automate sending and follow-ups.
+          </p>
+
+          <div className="proj-callout">
+            The goal was not just volume. The goal was to build a system where every target was pre-qualified, every pitch was personalized to something they actually published, and scaling didn't mean sacrificing relevance.
+          </div>
+
+          <h2>The Solution</h2>
+
+        </div>
+
+        <div className="proj-steps">
+          {steps.map((s, i) =>
+          <div key={i} className="proj-step">
+              <div className="proj-step-num">{s.num}</div>
+              <div>
+                <div className="proj-step-title">{s.title}</div>
+                <div className="proj-step-body">{s.body}</div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="proj-prose">
+          <h2>The Outreach Campaign Results</h2>
+          <p>The campaign tracked placements by month, type of post, target domain, DR, organic traffic estimate, link type (DF/NF), live URL, anchor text, and pointing domain. Post types spanned thought leadership placements, link insertions, and guest articles. The majority of placements landed on DR 40+.
+
+          </p>
+        </div>
+
+        <div className="proj-placements">
+          <div className="proj-placements-label">Placement Types</div>
+          <ul className="proj-placements-list">
+            {placements.map((p, i) =>
+            <li key={i}>
+                <span className="proj-placement-type">{p.type}</span>{p.desc}
+              </li>
+            )}
+          </ul>
+        </div>
+
+        <div className="proj-prose">
+          <h2>Key Learnings</h2>
+        </div>
+
+        <div className="proj-learnings">
+          <div className="proj-learnings-label">What Worked</div>
+          <ul className="proj-learnings-list">
+            {learnings.map((l, i) =>
+            <li key={i}>
+                <span className="proj-learning-title">{l.title}</span>{l.text}
+              </li>
+            )}
+          </ul>
+        </div>
+
+        <div className="proj-divider"></div>
+
+        <div className="proj-author">
+          <div className="proj-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="proj-author-label">Written by</div>
+            <div className="proj-author-name">Martina Vasconez</div>
+            <div className="proj-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="proj-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 &&
+        <div className="proj-more">
+            <h3 className="proj-more-heading">More projects</h3>
+            <div className="proj-more-grid">
+              {moreProjects.map((p) =>
+            <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="proj-more-card">
+                  <div className="proj-more-tag">{p.cat}</div>
+                  <div className="proj-more-title">{p.title}</div>
+                  <div className="proj-more-metric">{p.metric}</div>
+                </a>
+            )}
+            </div>
+          </div>
+        }
+
+      </article>
+
+      <div className="proj-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>);
+
+}
+
+function App() {
+  useReveal();
+  useScrollWordReveal();
+  return <ProjectCompetitorBacklinks />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

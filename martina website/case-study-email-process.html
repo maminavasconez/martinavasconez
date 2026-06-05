@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Process for Building an Email Campaign — Martina Vasconez</title>
+<meta name="description" content="A complete breakdown of how I build outbound email campaigns from scratch: ICP, signal, lead magnets, data sourcing, cleanup, enrichment, personalization, and sending infrastructure." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body { background: #fff; color: #111; }
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 32px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat:nth-child(2) { padding-left: 32px; }
+  .cs-stat:last-child { border-right: none; padding-left: 32px; }
+  .cs-stat-value { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 18px; line-height: 1.2; }
+  .cs-prose h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #111; margin: 40px 0 14px; line-height: 1.3; }
+  .cs-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 36px 0; font-size: 16px; line-height: 1.7; color: #333; font-style: italic; }
+
+  .cs-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
+  .cs-tool-pill { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; color: #111; background: #f0f0ee; border: 1px solid #e0e0e0; border-radius: 6px; padding: 6px 12px; }
+
+  /* Numbered steps */
+  .cs-steps { display: flex; flex-direction: column; gap: 0; margin: 28px 0 44px; }
+  .cs-step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #f0f0f0; }
+  .cs-step:first-child { border-top: 1px solid #f0f0f0; }
+  .cs-step-num { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; color: var(--violet); padding-top: 2px; }
+  .cs-step-text { font-size: 15px; color: #222; line-height: 1.5; font-weight: 500; }
+
+  /* Grid cards */
+  .cs-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 40px; }
+  .cs-grid-card { background: #f7f7f5; border-radius: 10px; padding: 18px 20px; }
+  .cs-grid-card-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); margin-bottom: 6px; }
+  .cs-grid-card-text { font-size: 14px; color: #333; line-height: 1.4; }
+
+  /* Dos and Donts */
+  .cs-dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 44px; }
+  .cs-do { background: #111; border-radius: 12px; padding: 24px; }
+  .cs-dont { background: #f7f7f5; border-radius: 12px; padding: 24px; border: 1px solid #e8e8e8; }
+  .cs-dd-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+  .cs-do .cs-dd-label { color: #c6ff33; }
+  .cs-dont .cs-dd-label { color: #888; }
+  .cs-dd-list { list-style: none; padding: 0; margin: 0; }
+  .cs-dd-list li { font-size: 14px; padding: 6px 0 6px 18px; position: relative; line-height: 1.4; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .cs-dd-list li:last-child { border-bottom: none; }
+  .cs-do .cs-dd-list li { color: rgba(255,255,255,0.85) !important; border-bottom-color: rgba(255,255,255,0.08) !important; }
+  .cs-dont .cs-dd-list li { color: #555; }
+  .cs-dd-list li::before { content: "→"; position: absolute; left: 0; font-size: 12px; top: 7px; }
+  .cs-do .cs-dd-list li::before { color: #c6ff33; }
+  .cs-dont .cs-dd-list li::before { color: #bbb; }
+
+  .cs-results-dark { background: #111; border-radius: 16px; padding: 40px; margin: 56px 0; }
+  .cs-results-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .cs-results-list { list-style: none; padding: 0; margin: 0; }
+  .cs-results-list li { padding: 12px 0 12px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff !important; font-size: 16px; line-height: 1.5; }
+  .cs-results-list li:last-child { border-bottom: none; }
+  .cs-results-list li::before { content: "→"; position: absolute; left: 0; color: #c6ff33 !important; font-size: 14px; }
+
+  /* Quote with image */
+  .cs-quote-img { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 28px 32px 28px 28px; margin: 36px 0; }
+  .cs-quote-img-frame { width: 120px; height: 120px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #e8e8e8; }
+  .cs-quote-img-text { font-size: 16px; line-height: 1.7; color: #333; font-style: italic; }
+  .cs-quote-img-attr { margin-top: 12px; font-style: normal; font-size: 13px; font-family: "JetBrains Mono", monospace; color: #888; letter-spacing: 0.06em; }
+  @media (max-width: 720px) {
+    .cs-quote-img { grid-template-columns: 1fr; }
+    .cs-quote-img-frame { width: 80px; height: 80px; }
+  }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 24px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+    .cs-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .cs-dos-donts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+function CaseStudyEmailProcess() {
+  const moreProjects = (window.PROJECTS || []).filter(p => p.caseStudy && p.id !== 'email-process').slice(0, 3);
+
+  const steps = [
+    { num: "01", text: "Define ICP" },
+    { num: "02", text: "Choose the campaign signal" },
+    { num: "03", text: "Create a lead magnet" },
+    { num: "04", text: "Build the data" },
+    { num: "05", text: "Clean and verify the list" },
+    { num: "06", text: "Enrich the data in Clay" },
+    { num: "07", text: "Write personalized copy" },
+    { num: "08", text: "Set up sending infrastructure" },
+    { num: "09", text: "Launch, measure, and improve" },
+  ];
+
+  const signals = [
+    { label: "New funding", text: "Companies that raised recently may be preparing to grow or hire" },
+    { label: "Job postings", text: "Active hiring for specific roles signals a process being built or fixed" },
+    { label: "Team growth", text: "Rapid expansion creates operational complexity and buying urgency" },
+    { label: "Software use", text: "Companies using specific tools may already have the right environment" },
+    { label: "New locations", text: "Expansion creates new needs across operations and support" },
+    { label: "Dept. changes", text: "Structural shifts often signal a new buyer or a new pain point" },
+  ];
+
+  const leadMagnets = [
+    { label: "Checklist", text: "Tied to a specific role the company is hiring for" },
+    { label: "Teardown", text: "Based on their website, funnel, or public assets" },
+    { label: "Benchmark", text: "Industry data relevant to their company type" },
+    { label: "Audit", text: "Connected to software they already use" },
+    { label: "Short guide", text: "Tied to a common operational problem" },
+    { label: "Custom insight", text: "Pulled from public data relevant to their signal" },
+  ];
+
+  const doList = ["Rotate inboxes", "Warm up inboxes before sending", "Age domains before heavy use", "Use a reliable cold email platform", "Monitor deliverability", "Keep daily sending volume controlled", "Test before scaling", "Track replies, bounces, positive responses"];
+  const dontList = ["Use the main company domain for cold outreach", "Add links in the first email", "Send files or attachments in cold emails", "Use copy filled with spam triggers", "Send the same generic email to every company", "Upload unverified data", "Scale before testing deliverability"];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Case Study</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag">Case Study</span>
+            <span className="cs-tag-secondary">Email</span>
+            <span className="cs-tag-secondary">Lead Gen</span>
+            <span className="cs-tag-secondary">GTM</span>
+            <span className="cs-read-time">12 min read</span>
+          </div>
+          <h1 className="cs-title">
+            My Process for Building an <span className="cs-title-accent">Email Campaign</span>
+          </h1>
+          <p className="cs-subtitle">
+            Most outbound campaigns fail because they start too broad. Here is the full process I use to build email campaigns from scratch: ICP, signal, lead magnets, data, enrichment, copy, and infrastructure.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">9<em> steps</em></div>
+          <div className="cs-stat-label">End-to-end process</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">ICP<em> first</em></div>
+          <div className="cs-stat-label">Always starts with fit, not volume</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">Signal<em>-led</em></div>
+          <div className="cs-stat-label">Every email tied to a real business moment</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            A strong email campaign does not start with a list of emails. It starts with the right market, the right signal, the right data, and a reason for the prospect to care. This case study breaks down the full process I use to build outbound email campaigns from scratch. The best campaigns are built before the first email is sent.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+
+          <h2>The 9-Step Process</h2>
+          <div className="cs-steps">
+            {steps.map((s, i) => (
+              <div key={i} className="cs-step">
+                <div className="cs-step-num">{s.num}</div>
+                <div className="cs-step-text">{s.text}</div>
+              </div>
+            ))}
+          </div>
+
+          <h2>1. Define ICP</h2>
+          <p>
+            The first step is getting specific about who the campaign is for. ICP is more than companies that can afford the offer. Budget matters, but budget alone is too broad. A better ICP looks at fit, timing, urgency, company structure, and whether the business is likely experiencing the problem right now.
+          </p>
+          <div className="cs-callout">
+            The stronger list is made of companies that have a clear reason to care about the campaign, not just companies that are technically qualified.
+          </div>
+
+          <div className="cs-tools">
+            {['Company size', 'Employee range', 'Industry', 'Funding stage', 'Software used', 'Active hiring', 'Growth rate', 'Department structure'].map(t => (
+              <span key={t} className="cs-tool-pill">{t}</span>
+            ))}
+          </div>
+
+          <h2>2. Choose the Campaign Signal</h2>
+          <p>
+            Once the ICP is clear, the campaign needs a signal. The signal is the reason for reaching out. It gives the email context and makes the outreach feel relevant instead of random.
+          </p>
+          <div className="cs-grid-3">
+            {signals.map((s, i) => (
+              <div key={i} className="cs-grid-card">
+                <div className="cs-grid-card-label">{s.label}</div>
+                <div className="cs-grid-card-text">{s.text}</div>
+              </div>
+            ))}
+          </div>
+
+          <h2>3. Create Lead Magnets</h2>
+          <p>
+            A lead magnet gives the campaign value beyond the pitch. It can be a resource, checklist, audit, benchmark, teardown, calculator, report, or custom insight that connects directly to the campaign signal. The lead magnet gives the email a stronger reason to exist.
+          </p>
+          <div className="cs-grid-3">
+            {leadMagnets.map((m, i) => (
+              <div key={i} className="cs-grid-card">
+                <div className="cs-grid-card-label">{m.label}</div>
+                <div className="cs-grid-card-text">{m.text}</div>
+              </div>
+            ))}
+          </div>
+
+          <h2>4. Build the Data</h2>
+
+          <h3>Apollo and LeadsFridays</h3>
+          <p>
+            Apollo is useful for finding companies, filtering contacts, and identifying titles, industries, headcount, and location. One cost-conscious workflow: build the lead list inside Apollo, copy the search link, then go to LeadsFridays and use that link to get the data at a lower cost. This keeps Apollo useful for building and filtering the list while keeping data costs controlled.
+          </p>
+
+          <h3>Build Custom Scrapers With Claude Code</h3>
+          <p>
+            Some campaigns need data that is public but not easy to export. Claude Code can build custom scrapers for public pages, directories, job boards, and other permitted sources. It creates the scraper, edits the files, runs commands, debugs errors, and exports the final data into a CSV.
+          </p>
+          <p>
+            Example prompt: "Build a scraper for this public webpage. I need company name, website, job title, job description, location, and original URL. Export the results into a CSV. Add basic error handling, rate limiting, pagination support, and duplicate removal."
+          </p>
+
+          <h3>Google Maps and Local Business Data</h3>
+          <p>
+            Google Maps can be useful for location-based campaigns. For local business data, I use a compliant data source, the Google Places API, or an approved provider. Fields that matter: business name, category, website, address, phone number, rating, and location.
+          </p>
+
+          <h2>5. Clean and Verify Data</h2>
+          <p>
+            Data cleanup is one of the most important parts of the campaign. Bad data creates bad outreach. It affects deliverability, personalization, reporting, and the quality of replies. A smaller clean list is usually more useful than a large messy list.
+          </p>
+          <p>
+            I use Clay during the cleanup process to connect the list to the CRM, compare records, identify existing contacts, and remove people who should not receive outreach. I also blacklist customer domains inside the sending platform as an extra safety layer.
+          </p>
+
+          <h2>6. Enrich Data in Clay</h2>
+          <p>
+            After the list is cleaned, Clay enriches the data and turns a basic list into a more complete account view. I recommend using Gemini for AI enrichment because it can summarize public company information, classify accounts, and generate custom copy based on the available data.
+          </p>
+          <p>
+            The stronger the data inside Clay, the stronger the email output becomes. If the only fields are first name, title, and company, the copy will usually sound generic. If the fields include company context, recent hiring activity, software usage, and a matching lead magnet, the email can feel much more specific.
+          </p>
+
+          <div className="cs-tools">
+            {['Clay', 'Gemini API', 'Apollo.io', 'LeadsFridays', 'Claude Code', 'Hunter.io'].map(t => (
+              <span key={t} className="cs-tool-pill">{t}</span>
+            ))}
+          </div>
+
+          <h2>7. Create Personalized Copy</h2>
+          <p>Generic outreach is easy to ignore. Each company should get a message that reflects why they were included in the campaign. The email structure I use:</p>
+          <div className="cs-grid-3" style={{marginBottom: 28}}>
+            {[
+              { label: "Intro", text: "Connects the message to the campaign signal" },
+              { label: "Pain point", text: "Connects the signal to a likely business problem" },
+              { label: "Lead magnet", text: "Gives them a useful reason to respond" },
+              { label: "Reason to say yes", text: "Makes the value obvious and clear" },
+              { label: "CTA", text: "Simple and low commitment" },
+              { label: "Easy opt-out", text: "Gives the prospect control, reduces pressure" },
+            ].map((s, i) => (
+              <div key={i} className="cs-grid-card">
+                <div className="cs-grid-card-label">{s.label}</div>
+                <div className="cs-grid-card-text">{s.text}</div>
+              </div>
+            ))}
+          </div>
+
+          <h2>8. Set Up Sending Infrastructure</h2>
+          <p>Good data and strong copy can still underperform if the inboxes, domains, and sending tools are not set up correctly. Tools I recommend: Instantly and Email Bison. Both help with inbox rotation, sending schedules, warmup, and campaign management.</p>
+
+          <div className="cs-dos-donts">
+            <div className="cs-do">
+              <div className="cs-dd-label">Do</div>
+              <ul className="cs-dd-list">
+                {doList.map((d, i) => <li key={i}>{d}</li>)}
+              </ul>
+            </div>
+            <div className="cs-dont">
+              <div className="cs-dd-label">Do not</div>
+              <ul className="cs-dd-list">
+                {dontList.map((d, i) => <li key={i}>{d}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div className="cs-results-dark">
+            <div className="cs-results-label">Key Takeaway</div>
+            <ul className="cs-results-list">
+              <li>Start with a tight ICP, not a broad list</li>
+              <li>Every campaign needs a signal: a visible, relevant reason to reach out</li>
+              <li>Lead magnets give the email a reason to exist beyond the pitch</li>
+              <li>Build data from permitted sources, then clean it before enriching</li>
+              <li>Use Clay to enrich and Gemini to personalize at scale</li>
+              <li>Match email copy to the signal and the lead magnet for each account</li>
+              <li>Set up inboxes and domains correctly before scaling</li>
+              <li>The best campaigns are built before the first email is sent</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More case studies</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <CaseStudyEmailProcess />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>$250K in Pipeline in 60 Days — Martina Vasconez</title>
+<meta name="description" content="How I built a coordinated multi-channel outbound system that generated $250K in qualified pipeline for a GTM consultancy in under 60 days." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body {
+    background: #fff;
+    color: #111;
+  }
+
+  /* ── Hero ── */
+  .cs-hero {
+    padding: 110px 0 64px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .cs-hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .cs-crumb {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+
+  .cs-tag-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .cs-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #111;
+    background: #c6ff33;
+    padding: 5px 12px;
+    border-radius: 4px;
+  }
+  .cs-tag-secondary {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--violet);
+    padding: 5px 12px;
+    border-radius: 4px;
+  }
+  .cs-read-time {
+    font-size: 13px;
+    color: #888;
+  }
+
+  .cs-title {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: #111;
+    margin-bottom: 22px;
+  }
+  .cs-title-accent {
+    color: var(--violet);
+  }
+
+  .cs-subtitle {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 36px;
+    max-width: 58ch;
+  }
+
+  .cs-pub-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: #888;
+  }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  /* ── Stat bar ── */
+  .cs-stats {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .cs-stat {
+    padding: 32px 0;
+    border-right: 1px solid #e8e8e8;
+    padding-right: 32px;
+    padding-left: 0;
+  }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat:last-child { border-right: none; padding-left: 32px; }
+  .cs-stat:nth-child(2) { padding-left: 32px; }
+  .cs-stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #111;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .cs-stat-value em {
+    font-style: normal;
+    color: var(--violet);
+  }
+  .cs-stat-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  /* ── Article ── */
+  .cs-article {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ── TL;DR ── */
+  .cs-tldr {
+    background: #111;
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin: 56px 0;
+    color: #fff;
+  }
+  .cs-tldr-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c6ff33;
+    margin-bottom: 14px;
+  }
+  .cs-tldr-text {
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ── Prose ── */
+  .cs-prose {
+    font-size: 17px;
+    line-height: 1.82;
+    color: #222;
+  }
+  .cs-prose p { margin-bottom: 22px; }
+
+  .cs-prose h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #111;
+    margin: 60px 0 18px;
+    line-height: 1.2;
+  }
+
+  .cs-prose h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #111;
+    margin: 40px 0 14px;
+    line-height: 1.3;
+  }
+
+  .cs-prose ul {
+    padding-left: 0;
+    margin-bottom: 24px;
+    list-style: none;
+  }
+  .cs-prose ul li {
+    padding: 11px 0 11px 28px;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+    color: #222;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .cs-prose ul li:first-child { border-top: 1px solid #f0f0f0; }
+  .cs-prose ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--violet);
+    font-size: 14px;
+  }
+
+  /* ── Callout block ── */
+  .cs-callout {
+    background: #f7f7f5;
+    border-left: 3px solid var(--violet);
+    border-radius: 0 10px 10px 0;
+    padding: 24px 28px;
+    margin: 36px 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    font-style: italic;
+  }
+
+  /* ── Tool pills ── */
+  .cs-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 28px;
+  }
+  .cs-tool-pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #111;
+    background: #f0f0ee;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 6px 12px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Results box ── */
+  .cs-results {
+    background: #111;
+    border-radius: 16px;
+    padding: 40px;
+    margin: 56px 0;
+    color: #fff;
+  }
+  .cs-results-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c6ff33;
+    margin-bottom: 24px;
+  }
+  .cs-results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .cs-result-item {}
+  .cs-result-value {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .cs-result-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  /* ── Divider ── */
+  .cs-divider {
+    height: 1px;
+    background: #e8e8e8;
+    margin: 56px 0;
+  }
+
+  /* ── Author ── */
+  .cs-author {
+    background: #f7f7f5;
+    border-radius: 16px;
+    padding: 36px 40px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    margin: 64px 0;
+  }
+  .cs-author-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #e0e0e0;
+  }
+  .cs-author-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .cs-author-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 8px;
+  }
+  .cs-author-bio {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .cs-author-links {
+    display: flex;
+    gap: 16px;
+  }
+  .cs-author-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--violet);
+    text-decoration: none;
+  }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  /* ── Related / more work ── */
+  .cs-more {
+    margin: 80px 0 40px;
+  }
+  .cs-more-heading {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111;
+    margin-bottom: 28px;
+  }
+  .cs-more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .cs-more-card {
+    background: #111;
+    border-radius: 14px;
+    padding: 28px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 200ms ease;
+  }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c6ff33;
+  }
+  .cs-more-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .cs-more-metric {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  /* ── Return ── */
+  .cs-return {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 100px;
+  }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 24px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-results-grid { grid-template-columns: 1fr; }
+    .cs-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `
+      position: fixed; width: 12px; height: 12px;
+      background: var(--lime); border-radius: 50%;
+      pointer-events: none; z-index: 99999;
+      box-shadow: 0 0 10px var(--lime), 0 0 20px rgba(198,255,51,0.6);
+      animation: pulse 1.5s ease-in-out infinite;
+    `;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function CaseStudyPipeline() {
+  const moreProjects = (window.PROJECTS || []).filter((p) => p.caseStudy && p.id !== 'linkedin').slice(0, 3);
+
+  return (
+    <>
+      <Nav active="work" />
+
+      {/* ── Hero ── */}
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Case Study</span>
+          </div>
+
+          <div className="cs-tag-row">
+            <span className="cs-tag">Case Study</span>
+            <span className="cs-tag-secondary">GTM</span>
+            <span className="cs-tag-secondary">Lead Gen</span>
+            <span className="cs-read-time">7 min read</span>
+          </div>
+
+          <h1 className="cs-title">
+            How I Generated <span className="cs-title-accent">$250K in Pipeline</span> in 60 Days Through Multi-Channel Outreach
+          </h1>
+
+          <p className="cs-subtitle">
+            A GTM consultancy selling $70K/month engagements had no predictable way to fill their calendar. Here's the coordinated outbound system I built to change that.
+          </p>
+
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth & Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      {/* ── Stats bar ── */}
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">$250<em>K</em></div>
+          <div className="cs-stat-label">Qualified pipeline</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">60<em>d</em></div>
+          <div className="cs-stat-label">Time to result</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">$70<em>K</em></div>
+          <div className="cs-stat-label">Avg. deal size / month</div>
+        </div>
+      </div>
+
+      {/* ── Article ── */}
+      <article className="cs-article">
+
+        {/* TL;DR */}
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            Built a coordinated multi-channel outbound system for a GTM consultancy — ICP-defined lists, A/B-tested LinkedIn messages, pre-qualifying lead magnets (audit, case studies, ebooks), and a LinkedIn + email sequence that worked together instead of in silos. Result: $250K in qualified pipeline in the first two months, with buyers who already understood the value before getting on a call.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+
+          {/* The Situation */}
+          <h2>The Situation</h2>
+          <p>
+            A GTM consultancy was selling $70K/month engagements but had no predictable way to fill their calendar. Their ideal clients don't respond to generic outreach, and the pool of qualified buyers is niche. They needed meetings with the right people, consistently.
+          </p>
+          <div className="cs-callout">
+            The goal wasn't volume. It was precision: finding the exact people dealing with GTM problems worth $70K/month to solve, and giving them multiple reasons to take a meeting.
+          </div>
+
+          {/* What I Built */}
+          <h2>What I Built</h2>
+          <p>A coordinated outbound system that identified the right buyers and gave them multiple reasons to engage, before ever asking for their time.
+
+          </p>
+
+          <h3>Defined the ICP and Built Segmented Lists</h3>
+          <p>
+            Got crystal clear on who actually buys this service. Created a specific combination of role, company stage, team size, and active pain points that signal someone is ready to spend serious money on a GTM consultant.
+          </p>
+          <p>Built segmented lists in Sales Navigator using a mixture of volume, segmentation, and lead scoring. Different lists based on company stage, intent signals, and buying authority , so every message could be personalized at scale without being generic or using a template.
+
+          </p>
+
+          <h3>Tested LinkedIn Messages Until They Got Replies</h3>
+          <p>
+            Wrote opening messages that called out one specific problem based on role and company stage. Personalized every single one with real context for why I was reaching out to them specifically.
+          </p>
+          <p>Tried different angles: attribution gaps, pipeline chaos, scaling breakdowns. A/B tested everything. Kept what got replies, killed what didn't. The goal was always meetings and connections .
+
+          </p>
+
+          <h3>Created Lead Magnets That Pre-Qualified Prospects</h3>
+          <p>
+            Built three assets that gave people a reason to engage before getting on a call:
+          </p>
+          <ul>
+            <li><strong>GTM Audit</strong>: Diagnosed their strategy. They shared their current setup, we showed them exactly what was broken and how to fix it on a short call. People who took this up were already serious.</li>
+            <li><strong>Case Studies</strong>: Showed exactly how similar problems had been solved for similar companies. Social proof from the same touchpoint.</li>
+            <li><strong>Ebooks</strong>: Broke down specific GTM problems in detail. Only people actively dealing with these issues would read them — downloads equaled qualification.</li>
+          </ul>
+          <p>
+            These assets filtered and attracted serious buyers before a single sales call was booked.
+          </p>
+
+          <h3>Built Email Sequences That Worked With LinkedIn</h3>
+          <p>
+            Most outreach fails because LinkedIn and email sit in separate channels. I built an outbound system where they reinforced each other.
+          </p>
+
+          <p>Tools used across the system:</p>
+          <div className="cs-tools">
+            {['Apollo.io', 'Clay', 'Instantly', 'Sales Navigator', 'Dripify', 'Web scraping'].map((t) =>
+            <span key={t} className="cs-tool-pill">{t}</span>
+            )}
+          </div>
+
+          <p>
+            Apollo and web scraping found the right data. Clay handled lead scoring and enrichment so lists were cleaner before anything went live. Instantly ran the cold email campaigns. Sales Navigator helped contact leads who showed interest. Dripify automated parts of the LinkedIn follow-up.
+          </p>
+          <p>
+            The sequence changed depending on the trigger. Someone who engaged with a LinkedIn post got a different path than someone who downloaded an ebook and then went quiet. Email was the main volume channel. LinkedIn was used to warm up interested prospects, send InMails, and continue conversations with people who'd already shown intent.
+          </p>
+
+          <h3>Turned Replies Into Booked Meetings</h3>
+          <p>Handled every positive reply personally. Kept the conversation going, qualified fast, and only pushed for a meeting when it made sense. Tracked everything ,which messages got replies, which assets got downloads, which combinations led to actual bookings.
+
+          </p>
+
+          {/* Results */}
+          <div className="cs-results">
+            <div className="cs-results-label">The Results</div>
+            <div className="cs-results-grid">
+              <div className="cs-result-item">
+                <div className="cs-result-value">$250K</div>
+                <div className="cs-result-desc">Qualified pipeline in the first 2 months</div>
+              </div>
+              <div className="cs-result-item">
+                <div className="cs-result-value">Predictable</div>
+                <div className="cs-result-desc">Meeting flow with buyers who had the budget and the problem</div>
+              </div>
+              <div className="cs-result-item">
+                <div className="cs-result-value">Pre-qualified</div>
+                <div className="cs-result-desc">Prospects who understood the value before getting on a call</div>
+              </div>
+              <div className="cs-result-item">
+                <div className="cs-result-value">Repeatable</div>
+                <div className="cs-result-desc">System for finding the right people and saying the right thing</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div className="cs-divider"></div>
+
+        {/* Author */}
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn →</a>
+              <a href="mailto:martinavasconez@gmail.com">Email →</a>
+            </div>
+          </div>
+        </div>
+
+        {/* More case studies */}
+        {moreProjects.length > 0 &&
+        <div className="cs-more">
+            <h3 className="cs-more-heading">More case studies</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map((p) =>
+            <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+            )}
+            </div>
+          </div>
+        }
+
+      </article>
+
+      {/* Return */}
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">← Return to work</a>
+      </div>
+
+      <Footer />
+    </>);
+
+}
+
+function App() {
+  useReveal();
+  return <CaseStudyPipeline />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

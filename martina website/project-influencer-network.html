@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building an Influencer Network for an SEO Agency — Martina Vasconez</title>
+<meta name="description" content="How I built an influencer network for an SEO agency: expert quote strategy, LinkedIn growth, and conference campaigns that grew the company page from 1,000 to 6,000 followers in 5 months." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body { background: #fff; color: #111; }
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 28px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 52px 0 16px; line-height: 1.2; }
+
+  /* Quote strategy uses */
+  .cs-quote-uses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0 48px; }
+  .cs-quote-use { background: #f7f7f5; border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.5; color: #444; display: flex; gap: 10px; align-items: flex-start; }
+  .cs-quote-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet); flex-shrink: 0; margin-top: 6px; }
+
+  /* Role cards */
+  .cs-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0 48px; }
+  .cs-role-card { background: #f7f7f5; border-radius: 12px; padding: 22px 24px; }
+  .cs-role-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .cs-role-text { font-size: 14px; line-height: 1.6; color: #444; }
+
+  /* Results */
+  .cs-results-dark { background: #111; border-radius: 16px; padding: 40px; margin: 56px 0; }
+  .cs-results-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .cs-results-list { list-style: none; padding: 0; margin: 0; }
+  .cs-results-list li { padding: 12px 0 12px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff; font-size: 16px; line-height: 1.5; }
+  .cs-results-list li:last-child { border-bottom: none; }
+  .cs-results-list li::before { content: "→"; position: absolute; left: 0; color: #c6ff33; font-size: 14px; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-roles { grid-template-columns: 1fr; }
+    .cs-quote-uses { grid-template-columns: 1fr; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function ProjectInfluencerNetwork() {
+  const moreProjects = (window.PROJECTS || [])
+    .filter(p => p.id !== 'influencer-network' && (p.caseStudyUrl || p.caseStudy))
+    .slice(0, 3);
+
+  const roles = [
+    { label: "LinkedIn management", text: "Managed the company page, turning blog insights, expert quotes, and conference activity into consistent content that felt connected to the SEO industry." },
+    { label: "Expert outreach", text: "Built relationships with SEO professionals through regular outreach, quote requests, content collaboration, and campaign involvement." },
+    { label: "Blog strategy", text: "Shaped blog articles around expert input. Articles built on real industry voices performed better and gave contributors a reason to share." },
+    { label: "Conference campaigns", text: "Used the influencer network around events to offer tickets, involve industry voices, and generate organic promotion from people with relevant audiences." },
+  ];
+
+  const quoteUses = [
+    "Add credibility to blog articles",
+    "Build content around real expert input",
+    "Give contributors a reason to share the final piece",
+    "Create LinkedIn posts from the quotes",
+    "Tag contributors when relevant",
+    "Start more conversations with industry peers",
+    "Keep the agency visible in the SEO community",
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Project</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag-secondary">Growth</span>
+            <span className="cs-tag-secondary">Content</span>
+            <span className="cs-tag-secondary">LinkedIn</span>
+            <span className="cs-read-time">4 min read</span>
+          </div>
+          <h1 className="cs-title">
+            Building an Influencer Network for an <span className="cs-title-accent">SEO Agency</span>
+          </h1>
+          <p className="cs-subtitle">
+            Turned expert relationships into a content and visibility system. Grew the company LinkedIn page from 1,000 to 6,000 followers in 5 months through quote strategy, blog collaboration, and conference campaigns.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">1K <em>→</em> 6K</div>
+          <div className="cs-stat-label">LinkedIn followers in 5 months</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">5<em> mo.</em></div>
+          <div className="cs-stat-label">To 6x the page following</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">0<em> paid</em></div>
+          <div className="cs-stat-label">Visibility through organic strategy</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">Quick take</div>
+          <div className="cs-tldr-text">
+            Built an influencer network for an SEO agency that connected blog content, LinkedIn growth, and conference campaigns. The expert quote strategy was the core: invite industry voices into articles, give them a reason to share, and let their audiences do the distribution.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>My role</h2>
+        </div>
+
+        <div className="cs-roles">
+          {roles.map((r) => (
+            <div key={r.label} className="cs-role-card">
+              <div className="cs-role-label">{r.label}</div>
+              <div className="cs-role-text">{r.text}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>The quote strategy</h2>
+          <p>Instead of publishing from only the agency's perspective, I reached out to industry contacts and asked for short quotes connected to each topic. When someone contributes to an article, they are much more likely to engage with and share it. That turned each piece of content into free publicity from people who already had trust in the SEO space.</p>
+          <p>Expert quotes were used to:</p>
+        </div>
+
+        <div className="cs-quote-uses">
+          {quoteUses.map((u, i) => (
+            <div key={i} className="cs-quote-use">
+              <div className="cs-quote-dot"></div>
+              <span>{u}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-results-dark">
+          <div className="cs-results-label">Results</div>
+          <ul className="cs-results-list">
+            <li>Company LinkedIn page grew from 1,000 to 6,000 followers in 5 months</li>
+            <li>Repeatable system for collecting expert quotes and turning them into content</li>
+            <li>Blog content strengthened through real industry voices</li>
+            <li>Organic visibility through contributor shares, no paid promotion</li>
+            <li>Conference campaigns supported by an existing network of relevant industry contacts</li>
+          </ul>
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More projects</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map((p) => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <ProjectInfluencerNetwork />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

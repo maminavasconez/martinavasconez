@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How I Think About SEO and AI in 2026 — Martina Vasconez</title>
+<meta name="description" content="SEO in 2026 is about search visibility across Google, AI Overviews, ChatGPT, Perplexity, Reddit, and more. A framework covering intent, keyword research, topic clusters, on-page, technical, and AI visibility." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body { background: #fff; color: #111; }
+
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; line-height: 1.4; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 16px; line-height: 1.2; }
+
+  .cs-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 32px 0; font-size: 16px; line-height: 1.7; color: #333; }
+
+  /* Intent types */
+  .cs-intents { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 40px; }
+  .cs-intent { border: 1px solid #e8e8e8; border-radius: 10px; padding: 18px 20px; }
+  .cs-intent-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .cs-intent-label.info { color: #2563eb; }
+  .cs-intent-label.commercial { color: #d97706; }
+  .cs-intent-label.transactional { color: #16a34a; }
+  .cs-intent-label.navigational { color: var(--violet); }
+  .cs-intent-text { font-size: 14px; line-height: 1.5; color: #555; }
+
+  /* Checklist rows */
+  .cs-checklist { display: flex; flex-direction: column; gap: 8px; margin: 20px 0 40px; }
+  .cs-check-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: #f7f7f5; border-radius: 8px; font-size: 15px; line-height: 1.5; color: #333; }
+  .cs-check-icon { width: 18px; height: 18px; border-radius: 4px; background: #111; color: #c6ff33; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-family: "JetBrains Mono", monospace; }
+
+  /* Tool tags */
+  .cs-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 32px; }
+  .cs-tool-pill { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; color: #111; background: #f0f0ee; border: 1px solid #e0e0e0; border-radius: 6px; padding: 5px 11px; }
+
+  /* Section cards */
+  .cs-sections { display: flex; flex-direction: column; gap: 0; margin: 40px 0; border: 1px solid #e8e8e8; border-radius: 16px; overflow: hidden; }
+  .cs-section-row { padding: 20px 24px; border-bottom: 1px solid #e8e8e8; display: flex; align-items: flex-start; gap: 16px; }
+  .cs-section-row:last-child { border-bottom: none; }
+  .cs-section-num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--violet); background: rgba(107,70,193,0.08); border-radius: 6px; padding: 3px 9px; flex-shrink: 0; margin-top: 2px; }
+  .cs-section-body { flex: 1; }
+  .cs-section-title { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 4px; }
+  .cs-section-desc { font-size: 14px; line-height: 1.6; color: #555; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-intents { grid-template-columns: 1fr; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function CaseStudySEOAI2026() {
+  const moreProjects = (window.PROJECTS || []).filter(p => p.caseStudy && p.id !== 'seo-ai-2026').slice(0, 3);
+
+  const intents = [
+    { label: "Informational", cls: "info", text: "They want to learn something. Top results are usually guides, explainers, or how-tos." },
+    { label: "Commercial", cls: "commercial", text: "They are comparing options. Top results are usually comparisons, reviews, or best-of lists." },
+    { label: "Transactional", cls: "transactional", text: "They are ready to take action. Top results are usually product, pricing, or signup pages." },
+    { label: "Navigational", cls: "navigational", text: "They are looking for a specific brand or website. Brand name searches, login pages." },
+  ];
+
+  const keywordFactors = [
+    "What people are searching for",
+    "Why they are searching for it",
+    "How close they are to taking action",
+    "How competitive the keyword is",
+    "What page would actually satisfy the search",
+  ];
+
+  const keywordTools = [
+    "Google Search Console", "Ahrefs", "Semrush", "Keyword Surfer",
+    "People Also Ask", "Reddit", "Forums", "ChatGPT", "Claude",
+    "Perplexity", "Manual Google search",
+  ];
+
+  const onPageItems = [
+    "A clear title tag",
+    "One clear H1",
+    "Organized H2s and H3s",
+    "A short URL",
+    "A useful meta description",
+    "Internal links to related pages",
+    "Links back to money pages",
+    "Optimized images",
+    "Descriptive alt text",
+    "FAQ sections when useful",
+  ];
+
+  const technicalTools = [
+    "Screaming Frog", "Google Search Console", "PageSpeed Insights",
+    "Ahrefs Site Audit", "Semrush Site Audit",
+  ];
+
+  const framework = [
+    { num: "01", title: "Search intent", desc: "Understand what someone actually wants when they search. Study the top results before writing anything." },
+    { num: "02", title: "Keyword research", desc: "Find keywords with demand, clear intent, business relevance, and a realistic chance of ranking." },
+    { num: "03", title: "Money pages first", desc: "Build service, product, pricing, and conversion pages before publishing large amounts of blog content." },
+    { num: "04", title: "Topic clusters", desc: "Organize content around subjects, not random keywords. Connected pages build topical authority." },
+    { num: "05", title: "Content quality", desc: "Research what exists, find the gaps, and go further with real examples, expert input, data, and original perspective." },
+    { num: "06", title: "On-page SEO", desc: "Title, H1, structure, URL, meta, internal links, images. The checklist that makes a page easy to understand." },
+    { num: "07", title: "Technical health", desc: "Crawlability, indexing, speed, broken links. Good content still needs a site that works properly." },
+    { num: "08", title: "Authority and backlinks", desc: "Create content worth citing: original data, expert quotes, tools, templates, research, and journalist contributions." },
+    { num: "09", title: "AI visibility", desc: "Show up in AI-generated answers by being clear, structured, specific, trustworthy, and cited across the web." },
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Case Study</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag">Case Study</span>
+            <span className="cs-tag-secondary">SEO</span>
+            <span className="cs-tag-secondary">AI Search</span>
+            <span className="cs-read-time">10 min read</span>
+          </div>
+          <h1 className="cs-title">
+            How I Think About <span className="cs-title-accent">SEO and AI</span> in 2026
+          </h1>
+          <p className="cs-subtitle">
+            SEO is no longer just about ranking on Google. Search happens across AI Overviews, ChatGPT, Perplexity, Reddit, and YouTube. A framework for building visibility across all of them.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">9</div>
+          <div className="cs-stat-label">Framework pillars</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">4</div>
+          <div className="cs-stat-label">Intent types covered</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">2026</div>
+          <div className="cs-stat-label">Current thinking</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            SEO in 2026 means showing up wherever people search for answers: Google, AI Overviews, ChatGPT, Perplexity, Reddit, YouTube, forums, and comparison content. The foundation is the same: understand intent, create the best answer, make the page easy to understand, and build enough authority for search engines and AI tools to trust it.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>Think of SEO as search visibility</h2>
+          <p>SEO is not just writing blogs. It is the system that helps a website appear when people are actively looking for a solution, a product, a service, a comparison, or an answer.</p>
+          <p>That matters because search traffic usually has stronger intent than interrupted traffic. Someone searching for a solution is already trying to solve a problem. The work is figuring out what they need at that moment and building the right page for it.</p>
+
+          <h2>Search intent is the starting point</h2>
+          <p>Search intent is what someone actually wants when they type something into Google or ask an AI tool a question. A keyword can look valuable because it has search volume, but volume alone does not tell you what the person wants. Intent does.</p>
+          <p>The easiest way to understand intent is to search the keyword and study what already ranks. If the top results are guides, people want education. If the top results are product pages, people are closer to buying.</p>
+        </div>
+
+        <div className="cs-intents">
+          {intents.map((i) => (
+            <div key={i.label} className="cs-intent">
+              <div className={`cs-intent-label ${i.cls}`}>{i.label}</div>
+              <div className="cs-intent-text">{i.text}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Keywords need more than volume</h2>
+          <p>A good keyword is not just a phrase with a lot of searches. A good keyword has demand, clear intent, business relevance, and a realistic chance of ranking. That means keyword research should look at:</p>
+        </div>
+
+        <div className="cs-checklist">
+          {keywordFactors.map((f, i) => (
+            <div key={i} className="cs-check-item">
+              <span className="cs-check-icon">→</span>
+              <span>{f}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <p>One tool is never enough. Keyword research is part data, part pattern recognition, and part understanding how people describe their problems.</p>
+        </div>
+
+        <div className="cs-tools">
+          {keywordTools.map(t => (
+            <span key={t} className="cs-tool-pill">{t}</span>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Money pages come before blog content</h2>
+          <p>Before publishing a large amount of blog content, the most important pages should already exist: service pages, product pages, pricing pages, feature pages, and conversion-focused landing pages. Blog content works better when it supports those pages. A guide can answer a question, but there still needs to be a clear path back to the page that converts.</p>
+
+          <h2>Topic clusters build authority</h2>
+          <p>A strong SEO strategy is organized by topic, not random keywords. A topic cluster is a group of connected pages around one subject: one main page, several supporting articles, comparison content, FAQs, and internal links between all of them. This helps Google and AI tools understand what the site knows. When a website covers a subject from different angles, it becomes easier to trust that site on the topic.</p>
+
+          <h2>Content has to be better than what already exists</h2>
+          <p>Before writing, study the top results. What do they cover? What do they miss? How are they structured? That research gives the baseline. The content then needs to go further with real examples, expert quotes, screenshots, original opinions, data, case studies, or practical experience.</p>
+        </div>
+
+        <div className="cs-callout">
+          AI can help with outlines, structure, definitions, and drafts, but the final piece needs a human layer. Otherwise, it becomes the same generic content everyone else is publishing.
+        </div>
+
+        <div className="cs-prose">
+          <h2>On-page SEO makes the page easier to understand</h2>
+          <p>On-page SEO is the checklist that helps both people and search engines understand the page. A well-organized page is easier to read, easier to scan, and easier for search systems to process.</p>
+        </div>
+
+        <div className="cs-checklist">
+          {onPageItems.map((item, i) => (
+            <div key={i} className="cs-check-item">
+              <span className="cs-check-icon">✓</span>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Technical SEO keeps the site healthy</h2>
+          <p>Technical SEO does not need to be overcomplicated for most websites, but the basics matter. Good content still needs a site that can be crawled, indexed, and loaded properly.</p>
+        </div>
+
+        <div className="cs-tools">
+          {technicalTools.map(t => (
+            <span key={t} className="cs-tool-pill">{t}</span>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Authority comes from being worth citing</h2>
+          <p>Backlinks are still important because they help show trust. The best links usually come from creating something other people want to reference: original data, expert quotes, free tools, templates, calculators, comprehensive guides, research reports, and journalist contributions through platforms like Featured.com or Source of Sources. This also connects to AI search because AI tools are more likely to cite and recommend brands that are mentioned across trusted sources.</p>
+
+          <h2>AI search rewards strong SEO fundamentals</h2>
+          <p>AI search is changing how people discover brands, but the work is still rooted in strong SEO fundamentals. To show up in AI-generated answers, content needs to be clear, structured, specific, trustworthy, and cited across the web. A site that has strong topic clusters, useful content, clean structure, backlinks, expert input, and brand mentions has a better chance of showing up in both Google and AI search.</p>
+
+          <h2>The full framework</h2>
+        </div>
+
+        <div className="cs-sections">
+          {framework.map((s) => (
+            <div key={s.num} className="cs-section-row">
+              <span className="cs-section-num">{s.num}</span>
+              <div className="cs-section-body">
+                <div className="cs-section-title">{s.title}</div>
+                <div className="cs-section-desc">{s.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More case studies</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map((p) => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <CaseStudySEOAI2026 />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Earning DR 90+ Backlinks Through Council Memberships — Martina Vasconez</title>
+<meta name="description" content="How I leveraged Forbes, Fast Company, and Newsweek council memberships to earn 120+ NF links from DR 90+ publications." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .proj-body { background: #fff; color: #111; }
+  
+  .proj-hero { padding: 100px 0 80px; }
+  .proj-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  
+  .proj-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .proj-crumb a { color: #888; text-decoration: none; }
+  .proj-crumb a:hover { color: #111; }
+  
+  .proj-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .proj-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .proj-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  
+  .proj-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .proj-title-accent { color: var(--violet); }
+  .proj-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  
+  .proj-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .proj-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .proj-stat:first-child { padding-left: 0; }
+  .proj-stat + .proj-stat { padding-left: 24px; }
+  .proj-stat:last-child { border-right: none; }
+  .proj-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .proj-stat-value em { font-style: normal; color: var(--violet); }
+  .proj-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; line-height: 1.4; }
+  
+  .proj-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  
+  .proj-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .proj-prose p { margin-bottom: 22px; }
+  .proj-prose h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 18px; line-height: 1.2; }
+  .proj-prose h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #111; margin: 40px 0 14px; line-height: 1.3; }
+  
+  .proj-prose ul { padding-left: 0; margin-bottom: 24px; list-style: none; }
+  .proj-prose ul li { padding: 11px 0 11px 28px; border-bottom: 1px solid #f0f0f0; position: relative; color: #222; font-size: 17px; line-height: 1.6; }
+  .proj-prose ul li:first-child { border-top: 1px solid #f0f0f0; }
+  .proj-prose ul li::before { content: "->"; position: absolute; left: 0; color: var(--violet); font-size: 14px; }
+  
+  .proj-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 36px 0; font-size: 16px; line-height: 1.7; color: #333; }
+  
+  /* Platforms grid */
+  .proj-platforms { display: grid; grid-template-columns: 1fr; gap: 24px; margin: 32px 0 40px; }
+  .proj-platform { background: #f7f7f5; border-radius: 14px; padding: 28px; border-left: 4px solid var(--violet); }
+  .proj-platform-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .proj-platform-name { font-size: 18px; font-weight: 700; color: #111; }
+  .proj-platform-dr { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--violet); }
+  .proj-platform-status { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; color: #666; }
+  .proj-platform-desc { font-size: 15px; line-height: 1.65; color: #555; }
+  
+  /* Tracks section */
+  .proj-tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0 40px; }
+  .proj-track { background: #111; border-radius: 14px; padding: 28px; color: #fff; }
+  .proj-track-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; margin-bottom: 12px; }
+  .proj-track-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .proj-track-desc { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.85); }
+  
+  /* Panel topics */
+  .proj-topics { background: #f7f7f5; border-radius: 14px; padding: 28px; margin: 32px 0 40px; }
+  .proj-topics-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 20px; }
+  .proj-topics-list { display: flex; flex-direction: column; gap: 14px; }
+  .proj-topic-item { }
+  .proj-topic-pub { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--violet); margin-bottom: 4px; }
+  .proj-topic-text { font-size: 15px; line-height: 1.65; color: #333; }
+  
+  /* Learnings */
+  .proj-learnings { background: #111; border-radius: 16px; padding: 40px; margin: 40px 0; }
+  .proj-learnings-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .proj-learnings-list { list-style: none; padding: 0; margin: 0; }
+  .proj-learnings-list li { padding: 18px 0 18px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff; font-size: 15px; line-height: 1.65; }
+  .proj-learnings-list li:last-child { border-bottom: none; }
+  .proj-learnings-list li::before { content: "->"; position: absolute; left: 0; color: #c6ff33; font-size: 14px; top: 18px; }
+  .proj-learning-title { font-weight: 700; color: #fff; display: inline; }
+  
+  .proj-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+  
+  .proj-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .proj-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .proj-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .proj-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .proj-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .proj-author-links { display: flex; gap: 16px; }
+  .proj-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .proj-author-links a:hover { text-decoration: underline; }
+  
+  .proj-more { margin: 80px 0 40px; }
+  .proj-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .proj-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .proj-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .proj-more-card:hover { transform: translateY(-3px); }
+  .proj-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .proj-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .proj-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  
+  .proj-return { display: flex; justify-content: center; padding: 0 0 100px; }
+  
+  @media (max-width: 720px) {
+    .proj-hero-inner, .proj-article { padding: 0 22px; }
+    .proj-stats { padding: 0 22px; grid-template-columns: repeat(2, 1fr); }
+    .proj-stat { padding: 20px 0; }
+    .proj-stat:nth-child(odd) { border-right: 1px solid #e8e8e8; padding-right: 16px; }
+    .proj-stat:nth-child(even) { border-right: none; padding-left: 16px; }
+    .proj-tracks { grid-template-columns: 1fr; }
+    .proj-author { flex-direction: column; padding: 28px; }
+    .proj-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="proj-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function ProjectCouncils() {
+  const moreProjects = (window.PROJECTS || []).filter(p => !p.caseStudy && p.id !== 'councils').slice(0, 3);
+
+  const platforms = [
+    {
+      name: "Forbes Councils",
+      dr: "DR ~94",
+      status: "Active, accepting members",
+      desc: "Covers nine industry verticals: Business, Technology, Agency, Communications, Finance, Human Resources, Coaches, Nonprofit, and Business Development. Members answer open editorial panel questions published monthly on Forbes.com and can publish bylined articles with editorial support. Panel answers earn a dofollow or nofollow link from Forbes.com. Membership is by review committee; criteria include business revenue and professional track record."
+    },
+    {
+      name: "Fast Company Executive Board",
+      dr: "DR ~92",
+      status: "Active, accepting applications",
+      desc: "Invitation-only community for senior executives and founders publishing expert panel content and bylined articles on FastCompany.com. Eligibility: VP or above at a company generating $3M+ in annual revenue, or founder of a company with $2M+ revenue or institutional funding. Members also qualify via $50K+ annual speaking income. Panel volume and frequency are comparable to Forbes."
+    },
+    {
+      name: "Newsweek Expert Forum",
+      dr: "DR ~91",
+      status: "Active, accepting applications",
+      desc: "Vetted community of senior executives, authors, speakers, and academics. Members participate in Expert Panel round-ups (monthly collection articles on Newsweek.com), submit bylined articles, and join private discussion groups. The forum spans business, tech, education, health, environment, and policy. Application-only; membership is fee-based with concierge support for article publishing and panel submissions."
+    }
+  ];
+
+  const topics = [
+    {
+      pub: "Fast Company",
+      text: "Secure a 'lighthouse' client to put a spotlight on your brand: how to identify and land an influential early customer who becomes an evangelist and attracts peers."
+    },
+    {
+      pub: "Forbes",
+      text: "3D-printed products and manufacturing: how 3D printing enables customization at lower cost and where it's heading for various sectors."
+    },
+    {
+      pub: "Newsweek",
+      text: "Invest in growth tools that align with company goals: auditing your tech stack to identify underutilized resources and make informed reallocation decisions."
+    }
+  ];
+
+  const learnings = [
+    { title: "Volume beats perfection on panels.", text: " With 80+ questions open each month, the compounding effect of answering consistently matters more than crafting a single stand-out response. Short, specific, credible answers perform better than long ones." },
+    { title: "Topical match protects the link value.", text: " Linking pages on Forbes or Newsweek that are topically adjacent to your site's niche carry more SEO weight than generic business round-ups. Selective answering keeps the link profile coherent." },
+    { title: "Articles compound the panel work.", text: " Bylined articles on the same platforms build deeper topical authority on the publication's domain, which strengthens the authority of panel-driven pages over time." },
+    { title: "NF links from DR 90+ still matter.", text: " Nofollow links from publications like Forbes and Newsweek are trust signals. Google's 2019 guidance confirmed nofollow is now a hint rather than an absolute directive, and links from authoritative editorial contexts are processed differently." },
+    { title: "Membership cost vs. link-building alternatives.", text: " Annual council fees typically range from $1,500 to $3,500 per platform. Against the cost of equivalent DR 90+ link placements through traditional outreach or sponsored content, council memberships represent a significantly lower cost-per-link at scale." }
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="proj-hero">
+        <div className="proj-hero-inner">
+          <div className="proj-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Project</span>
+          </div>
+          <div className="proj-tag-row">
+            <span className="proj-tag">Project</span>
+            <span className="proj-tag-secondary">SEO</span>
+            <span className="proj-tag-secondary">Link Building</span>
+          </div>
+          <h1 className="proj-title">
+            Earning DR 90+ Backlinks Through <span className="proj-title-accent">Council Memberships</span>
+          </h1>
+          <p className="proj-subtitle">
+            How I leveraged Forbes, Fast Company, and Newsweek council memberships to earn 120+ NF links from top-tier publications through a two-track system of expert panels and bylined articles.
+          </p>
+        </div>
+      </header>
+
+      <div className="proj-stats">
+        <div className="proj-stat">
+          <div className="proj-stat-value">120<em>+</em></div>
+          <div className="proj-stat-label">NF links from expert panels</div>
+        </div>
+        <div className="proj-stat">
+          <div className="proj-stat-value">30<em>+</em></div>
+          <div className="proj-stat-label">Articles published</div>
+        </div>
+        <div className="proj-stat">
+          <div className="proj-stat-value">80<em>+</em></div>
+          <div className="proj-stat-label">Panel questions per month</div>
+        </div>
+        <div className="proj-stat">
+          <div className="proj-stat-value">DR <em>90+</em></div>
+          <div className="proj-stat-label">Average referring domain rating</div>
+        </div>
+      </div>
+
+      <article className="proj-article">
+
+        <div className="proj-prose">
+
+          <h2>The Problem</h2>
+          <p>
+            Most high-DR link-building tactics are either slow (traditional PR), expensive (sponsored content), or unpredictable (HARO/journalist pitching). The challenge was finding a repeatable channel that could generate consistent links from top-tier publications without depending on one-off article placements.
+          </p>
+
+          <h2>The Goal</h2>
+          <p>
+            Council memberships at Newsweek, Forbes, and Fast Company each offer two publishing tracks: expert panel Q&As (fast, high-volume) and long-form bylined articles (slower, deeper authority). The strategy was to maximize panel output as a consistent link source while layering in quarterly articles for SEO depth.
+          </p>
+
+          <div className="proj-callout">
+            The goal was not just to get links, but to build a system that compounds. Expert panel answers provided the volume. Bylined articles provided the authority. Together, they created a link-building engine that runs with minimal ongoing effort.
+          </div>
+
+        </div>
+
+        <div className="proj-platforms">
+          {platforms.map((p, i) => (
+            <div key={i} className="proj-platform">
+              <div className="proj-platform-header">
+                <div className="proj-platform-name">{p.name}</div>
+                <div className="proj-platform-dr">{p.dr}</div>
+              </div>
+              <div className="proj-platform-status">{p.status}</div>
+              <div className="proj-platform-desc">{p.desc}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="proj-prose">
+          <h2>The Solution</h2>
+        </div>
+
+        <div className="proj-tracks">
+          <div className="proj-track">
+            <div className="proj-track-label">Track 1</div>
+            <div className="proj-track-title">Expert Panels (weekly)</div>
+            <div className="proj-track-desc">
+              Each council publishes 80-100+ open editorial questions per month across topics like hiring trends, technology strategy, leadership, and company culture. Answered questions are bundled into round-up articles and published with a byline and link attribution. This was the primary link-building engine: high cadence, low effort per response.
+            </div>
+          </div>
+          <div className="proj-track">
+            <div className="proj-track-label">Track 2</div>
+            <div className="proj-track-title">Bylined Articles (quarterly)</div>
+            <div className="proj-track-desc">
+              Longer-form articles published roughly quarterly per platform. Each went through the publication's editorial team and required a unique angle: opinion pieces, trend analysis, or leadership commentary. These built deeper topical authority on Forbes.com, FastCompany.com, and Newsweek.com and provided additional contextually-rich backlinks.
+            </div>
+          </div>
+        </div>
+
+        <div className="proj-prose">
+          <h3>Targeting by topic</h3>
+          <p>
+            Panel responses focused exclusively on questions aligned with hiring, technology management, workplace operations, and leadership. Off-topic questions were skipped to preserve topical relevance of the linking pages.
+          </p>
+
+          <h3>Measurement</h3>
+          <p>
+            Links were tracked via Ahrefs on a rolling basis. NF (nofollow) links from expert panels are counted separately from dofollow links in bylined articles. While nofollow links carry less direct PageRank weight, links from DR 90+ domains still contribute to brand authority and serve as trust signals for crawlers.
+          </p>
+
+        </div>
+
+        <div className="proj-prose">
+          <h2>Key Learnings</h2>
+        </div>
+
+        <div className="proj-learnings">
+          <div className="proj-learnings-label">What Worked</div>
+          <ul className="proj-learnings-list">
+            {learnings.map((l, i) => (
+              <li key={i}>
+                <span className="proj-learning-title">{l.title}</span>{l.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="proj-divider"></div>
+
+        <div className="proj-author">
+          <div className="proj-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="proj-author-label">Written by</div>
+            <div className="proj-author-name">Martina Vasconez</div>
+            <div className="proj-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="proj-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="proj-more">
+            <h3 className="proj-more-heading">More projects</h3>
+            <div className="proj-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="proj-more-card">
+                  <div className="proj-more-tag">{p.cat}</div>
+                  <div className="proj-more-title">{p.title}</div>
+                  <div className="proj-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="proj-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  useScrollWordReveal();
+  return <ProjectCouncils />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

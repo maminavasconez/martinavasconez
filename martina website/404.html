@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>404 — Page Not Found · Martina Vasconez</title>
+<meta name="description" content="Oops — this page doesn't exist." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+
+<style>
+  /* ---- 404 PAGE SPECIFIC ---- */
+  .page-404 {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    color: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated background orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: rgba(125, 57, 235, 0.18);
+    top: -200px; right: -100px;
+    animation: orbFloat1 12s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    background: rgba(198, 255, 51, 0.28);
+    bottom: -150px; left: -100px;
+    animation: orbFloat2 14s ease-in-out infinite;
+  }
+  .orb-3 {
+    width: 300px; height: 300px;
+    background: rgba(125, 57, 235, 0.14);
+    bottom: 30%; right: 15%;
+    animation: orbFloat3 10s ease-in-out infinite;
+  }
+  @keyframes orbFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(-60px, 80px) scale(1.08); }
+    66%       { transform: translate(40px, -40px) scale(0.95); }
+  }
+  @keyframes orbFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    40%       { transform: translate(80px, -60px) scale(1.1); }
+    70%       { transform: translate(-30px, 40px) scale(0.92); }
+  }
+  @keyframes orbFloat3 {
+    0%, 100% { transform: translate(0, 0); }
+    50%       { transform: translate(-40px, -60px) scale(1.12); }
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: particleDrift linear infinite;
+  }
+  @keyframes particleDrift {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-120px) rotate(720deg); opacity: 0; }
+  }
+
+  /* Scan line */
+  .scanline {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.018) 3px,
+      rgba(0,0,0,0.018) 4px
+    );
+    z-index: 0;
+  }
+
+  /* Main content */
+  .content-404 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Eyebrow */
+  .err-eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 28px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+  .err-eyebrow-line {
+    width: 32px; height: 1px;
+    background: var(--violet);
+    opacity: 0.5;
+  }
+
+  /* Giant 404 */
+  .err-404 {
+    font-size: clamp(120px, 22vw, 320px);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    position: relative;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
+    user-select: none;
+  }
+
+  /* Glitch layer setup */
+  .err-404 span {
+    display: inline-block;
+    position: relative;
+  }
+  .err-404 span::before,
+  .err-404 span::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+  .err-404 span::before {
+    color: var(--violet);
+    animation: glitchTop 4.5s steps(1) infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+  }
+  .err-404 span::after {
+    color: var(--lime);
+    animation: glitchBot 4.5s steps(1) infinite;
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+  }
+
+  @keyframes glitchTop {
+    0%, 84%                          { transform: translate(0); opacity: 0; }
+    85%, 86%                         { transform: translate(-4px, -2px); opacity: 0.7; }
+    87%                              { transform: translate(4px, 2px);  opacity: 0.7; }
+    88%                              { transform: translate(-2px, 0);   opacity: 0.7; }
+    89%, 100%                        { transform: translate(0); opacity: 0; }
+  }
+  @keyframes glitchBot {
+    0%, 88%                          { transform: translate(0); opacity: 0; }
+    89%, 90%                         { transform: translate(4px, 2px);  opacity: 0.65; }
+    91%                              { transform: translate(-4px, -2px); opacity: 0.65; }
+    92%                              { transform: translate(2px, 0);    opacity: 0.65; }
+    93%, 100%                        { transform: translate(0); opacity: 0; }
+  }
+
+  /* The gradient number styling */
+  .err-404 .four-l { color: var(--black); }
+  .err-404 .zero   { color: var(--violet) !important; -webkit-text-fill-color: var(--violet) !important; background: none !important; }
+  .err-404 .four-r { color: var(--black); }
+
+  /* Horizontal glitch bar that sweeps across the 404 */
+  .err-404-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch-bar {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, var(--lime), var(--violet), transparent);
+    opacity: 0;
+    animation: glitchSweep 4.5s ease-in-out infinite;
+    pointer-events: none;
+    top: 40%;
+  }
+  @keyframes glitchSweep {
+    0%, 80%      { opacity: 0; top: 40%; }
+    85%          { opacity: 0.7; top: 38%; }
+    87%          { opacity: 0.5; top: 62%; }
+    89%          { opacity: 0.8; top: 45%; }
+    92%, 100%    { opacity: 0; top: 40%; }
+  }
+
+  /* Message */
+  .err-msg {
+    margin-top: 32px;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    max-width: 38ch;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both;
+  }
+  .err-msg .acc { color: var(--violet); }
+
+  /* URL display */
+  .err-url {
+    margin-top: 18px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+    max-width: 60ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* CTA row */
+  .err-actions {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
+  }
+
+  /* Buttons for light bg */
+  .btn-lime-404 {
+    background: var(--black);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-lime-404::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--violet);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .btn-lime-404:hover { transform: translateY(-2px); }
+  .btn-lime-404:hover::before { opacity: 1; }
+  .btn-lime-404 span { position: relative; z-index: 1; }
+  .btn-lime-404 .arrow {
+    position: relative; z-index: 1;
+    display: inline-block;
+    transition: transform 200ms ease;
+  }
+  .btn-lime-404:hover .arrow { transform: translateX(-3px); }
+
+  .btn-ghost-404 {
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1.5px solid var(--line);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 200ms ease;
+  }
+  .btn-ghost-404:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  /* Scramble text */
+  .scramble-text { display: inline; }
+
+  /* Ticker at bottom */
+  .err-ticker {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+    background: rgba(246,246,244,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 3;
+  }
+  .err-ticker-inner {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: tickerScroll 24s linear infinite;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.28);
+  }
+  .err-ticker-inner span { padding: 0 32px; }
+  .err-ticker-inner .hi { color: var(--violet); opacity: 0.8; }
+  @keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Shared fade-up */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Nav stays normal on light bg — no overrides needed */
+
+  /* Counter animation */
+  .err-counter {
+    display: flex;
+    gap: 4px;
+    margin-top: 36px;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both;
+  }
+  .err-counter-digit {
+    width: 36px; height: 44px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .err-counter-digit.lit {
+    border-color: rgba(198,255,51,0.3);
+    color: var(--lime);
+    background: rgba(198,255,51,0.06);
+    box-shadow: 0 0 16px rgba(198,255,51,0.12);
+  }
+  .err-counter-sep {
+    display: flex; align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 20px;
+    color: rgba(255,255,255,0.2);
+    padding: 0 2px;
+  }
+  .err-counter-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- Cursor dot -->
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `
+      position: fixed; width: 12px; height: 12px;
+      background: var(--lime); border-radius: 50%;
+      pointer-events: none; z-index: 99999;
+      box-shadow: 0 0 10px var(--lime), 0 0 20px rgba(198,255,51,0.6);
+      transition: transform 0.1s ease;
+    `;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top  = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ---- Scramble hook ---- */
+function useScramble(finalText, delay = 800) {
+  const [display, setDisplay] = useState(finalText);
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+  useEffect(() => {
+    let frame = 0;
+    const total = 28;
+    const timer = setTimeout(() => {
+      const id = setInterval(() => {
+        frame++;
+        const progress = frame / total;
+        const resolved = Math.floor(progress * finalText.length);
+        setDisplay(
+          finalText.split("").map((ch, i) => {
+            if (i < resolved || ch === " ") return ch;
+            return chars[Math.floor(Math.random() * chars.length)];
+          }).join("")
+        );
+        if (frame >= total) { clearInterval(id); setDisplay(finalText); }
+      }, 42);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [finalText]);
+  return display;
+}
+
+/* ---- Particles ---- */
+function Particles() {
+  const list = Array.from({ length: 18 }, (_, i) => ({
+    id: i,
+    size: 4 + Math.random() * 8,
+    left: Math.random() * 100,
+    delay: Math.random() * 14,
+    dur: 8 + Math.random() * 12,
+    color: i % 3 === 0 ? 'var(--lime)' : i % 3 === 1 ? 'var(--violet)' : 'rgba(255,255,255,0.25)',
+  }));
+  return (
+    <div className="particles">
+      {list.map(p => (
+        <div key={p.id} className="particle" style={{
+          width: p.size, height: p.size,
+          left: `${p.left}%`,
+          background: p.color,
+          animationDuration: `${p.dur}s`,
+          animationDelay: `${p.delay}s`,
+          opacity: 0.5,
+        }} />
+      ))}
+    </div>
+  );
+}
+
+/* ---- Main 404 ---- */
+function Page404() {
+  const headline = useScramble("This page got lost in the void.", 900);
+  const [badUrl, setBadUrl] = useState('');
+
+  useEffect(() => {
+    setBadUrl(window.location.pathname + window.location.search);
+  }, []);
+
+  return (
+    <div className="page-404">
+      {/* bg orbs */}
+      <div className="orb orb-1" />
+      <div className="orb orb-2" />
+      <div className="orb orb-3" />
+      <div className="scanline" />
+      <Particles />
+
+      {/* Nav */}
+      <Nav active="none" />
+
+      {/* Main content */}
+      <div className="content-404">
+        <div className="err-eyebrow">
+          <span className="err-eyebrow-line" />
+          Error · Page not found
+          <span className="err-eyebrow-line" />
+        </div>
+
+        <div className="err-404-wrap">
+          <div className="err-404">
+            <span className="four-l" data-text="4">4</span>
+            <span className="zero"  data-text="0">0</span>
+            <span className="four-r" data-text="4">4</span>
+          </div>
+          <div className="glitch-bar" />
+        </div>
+
+        <p className="err-msg">
+          {headline}
+        </p>
+
+        {/* URL display removed */}
+
+        <div className="err-actions">
+          <a href="index.html" className="btn-lime-404">
+            <span className="arrow">←</span>
+            <span>Back to homepage</span>
+          </a>
+          <a href="work.html" className="btn-ghost-404">
+            View my work
+          </a>
+        </div>
+      </div>
+
+      {/* Bottom ticker */}
+      <div className="err-ticker">
+        <div className="err-ticker-inner">
+          {[...Array(2)].map((_, i) => (
+            <React.Fragment key={i}>
+              <span>404</span>
+              <span className="hi">Page not found</span>
+              <span>·</span>
+              <span>Go back home</span>
+              <span>·</span>
+              <span>martina vasconez</span>
+              <span>·</span>
+              <span className="hi">Growth · GTM · SEO</span>
+              <span>·</span>
+              <span>404</span>
+              <span>·</span>
+              <span>Oops, wrong turn</span>
+              <span>·</span>
+              <span className="hi">Error_404</span>
+              <span>·</span>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Page404 />);
+</script>
+</body>
+</html>

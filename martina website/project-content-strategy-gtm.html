@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Content Strategy for a GTM Consulting Agency — Martina Vasconez</title>
+<meta name="description" content="Built a content strategy from scratch for a GTM consulting agency: keyword research, TOFU/MOFU/BOFU mapping, topic clusters, content siloing, and a repeatable system for blog planning and SEO growth." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+
+<style>
+  .cs-body { background: #fff; color: #111; }
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 28px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 52px 0 16px; line-height: 1.2; }
+
+  /* Funnel diagram */
+  .cs-funnel-wrap { background: #0d0d0d; border-radius: 20px; padding: 40px 24px; margin: 32px 0 48px; overflow: hidden; }
+  .cs-funnel-svg { width: 100%; height: auto; display: block; }
+
+  /* Clusters */
+  .cs-clusters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 40px; }
+  .cs-cluster { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: #111; background: #f0f0ee; border: 1px solid #e0e0e0; border-radius: 6px; padding: 6px 12px; }
+
+  /* Steps */
+  .cs-steps { display: flex; flex-direction: column; margin: 32px 0 48px; }
+  .cs-step { display: flex; gap: 28px; position: relative; padding-bottom: 32px; }
+  .cs-step:last-child { padding-bottom: 0; }
+  .cs-step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 40px; }
+  .cs-step-num { width: 40px; height: 40px; border-radius: 50%; background: #111; color: #c6ff33; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cs-step-line { flex: 1; width: 1px; background: #e8e8e8; margin-top: 8px; }
+  .cs-step:last-child .cs-step-line { display: none; }
+  .cs-step-body { padding-top: 8px; flex: 1; }
+  .cs-step-title { font-size: 16px; font-weight: 700; color: #111; letter-spacing: -0.015em; margin-bottom: 6px; }
+  .cs-step-text { font-size: 15px; line-height: 1.7; color: #555; }
+
+  /* Tools */
+  .cs-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 40px; }
+  .cs-tool-pill { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; color: #fff; background: #111; border-radius: 6px; padding: 6px 12px; }
+
+  /* Results */
+  .cs-results-dark { background: #111; border-radius: 16px; padding: 40px; margin: 56px 0; }
+  .cs-results-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .cs-results-list { list-style: none; padding: 0; margin: 0; }
+  .cs-results-list li { padding: 12px 0 12px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff; font-size: 16px; line-height: 1.5; }
+  .cs-results-list li:last-child { border-bottom: none; }
+  .cs-results-list li::before { content: "→"; position: absolute; left: 0; color: #c6ff33; font-size: 14px; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+/* ---- TOFU/MOFU/BOFU diagram ---- */
+function FunnelDiagram() {
+  const W = 720, H = 480;
+  const violet = "#a855f7";
+  const white = "#ffffff";
+  const bg = "#0d0d0d";
+
+  // Positions
+  const bofu  = { x: 360, y: 240, rx: 68, ry: 32, label: "bofu", size: 28, weight: 800 };
+  const mofus = [
+    { x: 180, y: 155, label: "mofu" },
+    { x: 540, y: 155, label: "mofu" },
+    { x: 180, y: 325, label: "mofu" },
+    { x: 540, y: 325, label: "mofu" },
+  ];
+  const tofus = [
+    // top-left cluster
+    { x: 55,  y: 80  }, { x: 165, y: 50  }, { x: 275, y: 80  },
+    // top-right cluster
+    { x: 445, y: 80  }, { x: 555, y: 50  }, { x: 665, y: 80  },
+    // bottom-left cluster
+    { x: 55,  y: 400 }, { x: 165, y: 430 }, { x: 275, y: 400 },
+    // bottom-right cluster
+    { x: 445, y: 400 }, { x: 555, y: 430 }, { x: 665, y: 400 },
+  ];
+
+  // Which tofu -> which mofu index
+  const tofuMofuMap = [0,0,0, 1,1,1, 2,2,2, 3,3,3];
+  // Which mofu -> bofu (all of them)
+
+  function Arrow({ x1, y1, x2, y2, color = white }) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.sqrt(dx*dx + dy*dy);
+    const ux = dx/len, uy = dy/len;
+    // shorten endpoints
+    const pad = 22;
+    const sx = x1 + ux*pad, sy = y1 + uy*pad;
+    const ex = x2 - ux*pad, ey = y2 - uy*pad;
+    const mid = { x: (sx+ex)/2 - uy*10, y: (sy+ey)/2 + ux*10 };
+    const d = `M ${sx} ${sy} Q ${mid.x} ${mid.y} ${ex} ${ey}`;
+    return (
+      <path d={d} stroke={color} strokeWidth="1.5" fill="none"
+        markerEnd="url(#arr)" opacity="0.7" />
+    );
+  }
+
+  function Node({ x, y, rx=46, ry=22, label, size=15, weight=700, big=false }) {
+    return (
+      <g>
+        <rect x={x-rx} y={y-ry} width={rx*2} height={ry*2} rx={ry}
+          fill={bg} stroke={violet} strokeWidth={big ? 2.5 : 2} />
+        <text x={x} y={y+1} textAnchor="middle" dominantBaseline="middle"
+          fill={white} fontSize={size} fontWeight={weight}
+          fontFamily="Geist, sans-serif" letterSpacing="-0.02em">
+          {label}
+        </text>
+      </g>
+    );
+  }
+
+  return (
+    <div className="cs-funnel-wrap">
+      <svg viewBox={`0 0 ${W} ${H}`} className="cs-funnel-svg">
+        <defs>
+          <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <polygon points="0 0, 7 3.5, 0 7" fill={white} opacity="0.7" />
+          </marker>
+        </defs>
+
+        {/* tofu -> mofu arrows */}
+        {tofus.map((t, i) => {
+          const m = mofus[tofuMofuMap[i]];
+          return <Arrow key={`tm-${i}`} x1={t.x} y1={t.y} x2={m.x} y2={m.y} />;
+        })}
+
+        {/* mofu <-> mofu horizontal arrows (top pair and bottom pair) */}
+        <Arrow x1={mofus[0].x} y1={mofus[0].y} x2={mofus[1].x} y2={mofus[1].y} />
+        <Arrow x1={mofus[1].x} y1={mofus[1].y} x2={mofus[0].x} y2={mofus[0].y} />
+        <Arrow x1={mofus[2].x} y1={mofus[2].y} x2={mofus[3].x} y2={mofus[3].y} />
+        <Arrow x1={mofus[3].x} y1={mofus[3].y} x2={mofus[2].x} y2={mofus[2].y} />
+
+        {/* mofu -> bofu arrows */}
+        {mofus.map((m, i) => (
+          <Arrow key={`mb-${i}`} x1={m.x} y1={m.y} x2={bofu.x} y2={bofu.y} color={violet} />
+        ))}
+
+        {/* TOFU nodes */}
+        {tofus.map((t, i) => (
+          <Node key={`t-${i}`} x={t.x} y={t.y} rx={38} ry={20} label="tofu" size={13} weight={700} />
+        ))}
+
+        {/* MOFU nodes */}
+        {mofus.map((m, i) => (
+          <Node key={`m-${i}`} x={m.x} y={m.y} rx={46} ry={22} label="mofu" size={15} weight={700} />
+        ))}
+
+        {/* BOFU center */}
+        <Node x={bofu.x} y={bofu.y} rx={bofu.rx} ry={bofu.ry} label={bofu.label} size={bofu.size} weight={bofu.weight} big={true} />
+      </svg>
+    </div>
+  );
+}
+
+function ProjectContentStrategyGTM() {
+  const moreProjects = (window.PROJECTS || [])
+    .filter(p => p.id !== 'content-strategy-gtm' && (p.caseStudyUrl || p.caseStudy))
+    .slice(0, 3);
+
+  const steps = [
+    { num: "01", title: "Keyword research", text: "Built a keyword research process around the agency's core services, buyer pain points, and GTM topics." },
+    { num: "02", title: "Clean and classify with AI", text: "Used AI support to remove duplicates, irrelevant terms, messy variations, and keywords that did not match the agency's audience." },
+    { num: "03", title: "Prioritize by competition and value", text: "Prioritized lower-competition keywords for early traction while keeping competitive, high-value terms in the roadmap for long-term growth." },
+    { num: "04", title: "TOFU / MOFU / BOFU mapping", text: "Structured the keyword set into funnel stages so each topic had a clear role: attract new visitors, educate prospects, support sales conversations, or capture high-intent demand." },
+    { num: "05", title: "Topic cluster architecture", text: "Built clusters around lead generation, outbound strategy, demand generation, sales enablement, content strategy, and GTM execution." },
+    { num: "06", title: "Content siloing", text: "Applied siloing so related topics connect logically and support internal linking between pages." },
+    { num: "07", title: "Content type mapping", text: "Mapped keyword clusters to blog posts, landing pages, comparison content, service pages, and sales-support assets." },
+    { num: "08", title: "Build a repeatable system", text: "Created a system the team could keep using for future campaigns instead of treating each article as a one-off idea." },
+  ];
+
+  const clusters = [
+    "Lead generation", "Outbound strategy", "Demand generation",
+    "Sales enablement", "Content strategy", "GTM execution",
+  ];
+
+  const tools = [
+    "Semrush", "Ahrefs", "Google Keyword Planner",
+    "Google Search Console", "GA4", "ChatGPT",
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Project</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag-secondary">SEO & PR</span>
+            <span className="cs-tag-secondary">Content</span>
+            <span className="cs-read-time">5 min read</span>
+          </div>
+          <h1 className="cs-title">
+            Content Strategy for a <span className="cs-title-accent">GTM Consulting Agency</span>
+          </h1>
+          <p className="cs-subtitle">
+            Built a content strategy from scratch: keyword research, TOFU/MOFU/BOFU mapping, topic clusters, and a repeatable system for blog planning and SEO growth.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">3</div>
+          <div className="cs-stat-label">Funnel stages mapped</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">6</div>
+          <div className="cs-stat-label">Topic clusters built</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">6</div>
+          <div className="cs-stat-label">Research tools used</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">Quick take</div>
+          <div className="cs-tldr-text">
+            A GTM consulting agency had no blog and no content system. Built the strategy from scratch: researched and cleaned keywords, mapped them to funnel stages, organized topic clusters, applied siloing for internal linking, and created a repeatable system the team could keep using.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>Funnel structure</h2>
+          <p>Every keyword was assigned a stage so content had a defined purpose before a word was written.</p>
+        </div>
+
+        <FunnelDiagram />
+
+        <div className="cs-prose">
+          <h2>Topic clusters</h2>
+          <p>Keywords were grouped into six clusters, each representing a subject area the agency could build authority around.</p>
+        </div>
+
+        <div className="cs-clusters">
+          {clusters.map(c => <span key={c} className="cs-cluster">{c}</span>)}
+        </div>
+
+        <div className="cs-prose">
+          <h2>The process</h2>
+        </div>
+
+        <div className="cs-steps">
+          {steps.map(s => (
+            <div key={s.num} className="cs-step">
+              <div className="cs-step-left">
+                <div className="cs-step-num">{s.num}</div>
+                <div className="cs-step-line"></div>
+              </div>
+              <div className="cs-step-body">
+                <div className="cs-step-title">{s.title}</div>
+                <div className="cs-step-text">{s.text}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Tools used</h2>
+        </div>
+
+        <div className="cs-tools">
+          {tools.map(t => <span key={t} className="cs-tool-pill">{t}</span>)}
+        </div>
+
+        <div className="cs-results-dark">
+          <div className="cs-results-label">Result</div>
+          <ul className="cs-results-list">
+            <li>Scalable content strategy connecting keyword clusters directly to funnel stages</li>
+            <li>Clear foundation for blog planning, SEO growth, and internal linking</li>
+            <li>Every topic assigned a defined purpose before any content was written</li>
+            <li>Repeatable keyword research system the team can apply to future campaigns</li>
+            <li>Content mapped to blog posts, landing pages, comparison content, and service pages</li>
+          </ul>
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.</div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More projects</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <ProjectContentStrategyGTM />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How the LinkedIn Algorithm Works — Martina Vasconez</title>
+<meta name="description" content="A breakdown of the distribution system, engagement hierarchy, and posting frameworks behind consistent LinkedIn reach." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body { background: #fff; color: #111; }
+
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; line-height: 1.4; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 18px; line-height: 1.2; }
+  .cs-prose h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #111; margin: 40px 0 14px; line-height: 1.3; }
+
+  .cs-prose ul { padding-left: 0; margin-bottom: 24px; list-style: none; }
+  .cs-prose ul li { padding: 11px 0 11px 28px; border-bottom: 1px solid #f0f0f0; position: relative; color: #222; font-size: 17px; line-height: 1.6; }
+  .cs-prose ul li:first-child { border-top: 1px solid #f0f0f0; }
+  .cs-prose ul li::before { content: "→"; position: absolute; left: 0; color: var(--violet); font-size: 14px; }
+
+  .cs-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 36px 0; font-size: 16px; line-height: 1.7; color: #333; font-style: italic; }
+
+  /* Multiplier table */
+  .cs-multipliers { margin: 32px 0 40px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .cs-mult-row { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #f7f7f5; border-radius: 10px; }
+  .cs-mult-row.top { background: #111; }
+  .cs-mult-badge { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--violet); min-width: 52px; }
+  .cs-mult-row.top .cs-mult-badge { color: #c6ff33; }
+  .cs-mult-label { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 2px; }
+  .cs-mult-row.top .cs-mult-label { color: #fff; }
+  .cs-mult-desc { font-size: 13px; color: #777; line-height: 1.4; }
+  .cs-mult-row.top .cs-mult-desc { color: rgba(255,255,255,0.55); }
+
+  /* Stage timeline */
+  .cs-stages { margin: 32px 0 40px; display: flex; flex-direction: column; gap: 0; }
+  .cs-stage { display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid #e8e8e8; }
+  .cs-stage:last-child { border-bottom: none; }
+  .cs-stage-num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #fff; background: #111; padding: 6px 10px; border-radius: 6px; height: fit-content; flex-shrink: 0; white-space: nowrap; }
+  .cs-stage-time { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--violet); margin-bottom: 6px; font-weight: 600; }
+  .cs-stage-title { font-size: 17px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-stage-body { font-size: 15px; line-height: 1.65; color: #555; }
+
+  /* Rewards / penalizes grid */
+  .cs-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 40px; }
+  .cs-col-block { border-radius: 14px; padding: 28px; }
+  .cs-col-block.rewards { background: #111; }
+  .cs-col-block.penalizes { background: #f7f7f5; border: 1px solid #e8e8e8; }
+  .cs-col-heading { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
+  .cs-col-block.rewards .cs-col-heading { color: #c6ff33; }
+  .cs-col-block.penalizes .cs-col-heading { color: #888; }
+  .cs-col-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cs-col-list li { font-size: 14px; line-height: 1.55; padding-left: 20px; position: relative; }
+  .cs-col-block.rewards .cs-col-list li { color: rgba(255,255,255,0.85); }
+  .cs-col-block.penalizes .cs-col-list li { color: #444; }
+  .cs-col-list li::before { content: "→"; position: absolute; left: 0; font-size: 12px; }
+  .cs-col-block.rewards .cs-col-list li::before { color: #c6ff33; }
+  .cs-col-block.penalizes .cs-col-list li::before { color: var(--violet); }
+
+  /* First hour checklist */
+  .cs-checklist-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 40px; }
+  .cs-checklist-block { background: #f7f7f5; border-radius: 14px; padding: 28px; }
+  .cs-checklist-block.dark { background: #111; }
+  .cs-checklist-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; color: #888; }
+  .cs-checklist-block.dark .cs-checklist-label { color: #c6ff33; }
+  .cs-checklist-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cs-checklist-list li { font-size: 14px; line-height: 1.55; padding-left: 22px; position: relative; color: #333; }
+  .cs-checklist-block.dark .cs-checklist-list li { color: rgba(255,255,255,0.85); }
+  .cs-checklist-list li::before { content: "✓"; position: absolute; left: 0; font-size: 12px; color: var(--violet); font-weight: 700; }
+  .cs-checklist-block.dark .cs-checklist-list li::before { color: #c6ff33; }
+
+  /* Mistakes */
+  .cs-findings { background: #111; border-radius: 16px; padding: 40px; margin: 40px 0; }
+  .cs-findings-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .cs-findings-list { list-style: none; padding: 0; margin: 0; }
+  .cs-findings-list li { padding: 14px 0 14px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff; font-size: 15px; line-height: 1.6; }
+  .cs-findings-list li:last-child { border-bottom: none; }
+  .cs-findings-list li::before { content: "→"; position: absolute; left: 0; color: #c6ff33; font-size: 14px; top: 16px; }
+  .cs-mistake-num { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); display: block; margin-bottom: 3px; }
+  .cs-mistake-title { font-weight: 700; color: #fff; display: block; margin-bottom: 4px; }
+  .cs-mistake-body { color: rgba(255,255,255,0.65); font-size: 14px; display: block; }
+
+  /* Download CTA */
+  .cs-download { background: linear-gradient(135deg, #c6ff33 0%, #a8e800 100%); border-radius: 20px; padding: 48px 40px; margin: 56px 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .cs-download-text h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin-bottom: 8px; }
+  .cs-download-text p { font-size: 15px; color: rgba(0,0,0,0.6); line-height: 1.55; max-width: 38ch; margin: 0; }
+  .cs-download-btn { background: #111; color: #c6ff33; border: none; border-radius: 50px; padding: 14px 28px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; display: flex; align-items: center; gap: 8px; letter-spacing: 0.01em; cursor: pointer; transition: opacity 200ms; font-family: inherit; }
+  .cs-download-btn:hover { opacity: 0.85; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: repeat(2, 1fr); }
+    .cs-stat { padding: 20px 0; }
+    .cs-stat:nth-child(odd) { border-right: 1px solid #e8e8e8; padding-right: 16px; }
+    .cs-stat:nth-child(even) { border-right: none; padding-left: 16px; }
+    .cs-two-col, .cs-checklist-pair { grid-template-columns: 1fr; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+    .cs-download { flex-direction: column; padding: 32px 28px; }
+    .cs-download-btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function CaseStudyLinkedIn() {
+  const moreProjects = (window.PROJECTS || []).filter(p => p.caseStudy && p.id !== 'linkedin-algorithm').slice(0, 3);
+
+  const stages = [
+    {
+      num: "Stage 01",
+      time: "Minutes 0 – 60",
+      title: "Spam filter + test distribution",
+      body: "LinkedIn scans for spam signals, content type, and profile authority. Your post enters a test phase shown to a small sample of your network. Incomplete profiles and accounts with low authority get suppressed here."
+    },
+    {
+      num: "Stage 02",
+      time: "Hours 1 – 3",
+      title: "Network sample + engagement scoring",
+      body: "Shown to roughly 10% of your immediate network. The algorithm watches for comments (4×), shares (6×), click-throughs, and dwell time. Strong engagement unlocks stage 3. Weak engagement kills distribution."
+    },
+    {
+      num: "Stage 03",
+      time: "Hours 3 – 48",
+      title: "Expanded reach + viral loop",
+      body: "High-performing posts reach second-degree connections, followers of engagers, and users interested in similar topics. This is where exponential reach happens — but only posts that won stage 2 get here."
+    },
+  ];
+
+  const multipliers = [
+    { badge: "6×", label: "Shares", desc: "Expose content to entirely new networks. Five or more shares in the first hour triggers exponential reach.", top: true },
+    { badge: "4×", label: "Comments", desc: "Resurface your post in the commenter's feed and notify their connections.", top: false },
+    { badge: "3×", label: "Saves", desc: "Signal the post is evergreen — LinkedIn keeps distributing it over time.", top: false },
+    { badge: "1×", label: "Reactions", desc: "Minimal impact. Likes alone won't push a post to new audiences.", top: false },
+  ];
+
+  const rewards = [
+    "Native content uploaded directly",
+    "Conversation starters and personal stories",
+    "Posting 3–5× per week",
+    "Staying active after you post",
+    "Complete, verified profiles (2–3× more reach)",
+  ];
+
+  const penalizes = [
+    "External links in the post body",
+    "Engagement pods or fake engagement",
+    "Generic hashtags like #leadership",
+    "Posting then immediately leaving",
+    "Rapid-fire posting (2+ times per day)",
+  ];
+
+  const beforePost = [
+    "Engage with 10–15 posts from your ICP",
+    "Confirm your audience is online",
+    "Have your post ready 30 min early",
+  ];
+
+  const afterPost = [
+    "Stay active on LinkedIn for 20+ minutes",
+    "Reply to every comment within 15 minutes",
+    "Tag up to 3 relevant people",
+    "Ask follow-up questions to keep threads going",
+  ];
+
+  const mistakes = [
+    {
+      num: "01",
+      title: "External links in the post body",
+      body: "Posts with external links get 60% less reach. Put links in the first comment instead."
+    },
+    {
+      num: "02",
+      title: "Posting cold with no warm-up",
+      body: "Accounts that engage for 10–15 minutes before posting get 40–60% higher reach."
+    },
+    {
+      num: "03",
+      title: "Generic hashtags",
+      body: "Use 3–5 niche hashtags with 10K–100K followers like #B2BSaaS or #GrowthMarketing."
+    },
+    {
+      num: "04",
+      title: "Ignoring comments",
+      body: "Not responding, or responding days later, signals you don't value your audience. Distribution is reduced."
+    },
+    {
+      num: "05",
+      title: "Inconsistent posting",
+      body: "Five posts one week, nothing for three weeks. Each post after a break starts from zero. Consistency beats volume every time."
+    },
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Case Study</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag">Case Study</span>
+            <span className="cs-tag-secondary">LinkedIn</span>
+            <span className="cs-tag-secondary">Content Strategy</span>
+            <span className="cs-read-time">8 min read</span>
+          </div>
+          <h1 className="cs-title">
+            How the <span className="cs-title-accent">LinkedIn Algorithm</span> Actually Works
+          </h1>
+          <p className="cs-subtitle">
+            A breakdown of the distribution system, engagement hierarchy, and posting frameworks behind consistent LinkedIn reach — including the 3-stage filter most people never think about.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">80<em>%</em></div>
+          <div className="cs-stat-label">Distribution decided in first hour</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">6<em>x</em></div>
+          <div className="cs-stat-label">Reach multiplier for shares vs likes</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">40<em>%</em></div>
+          <div className="cs-stat-label">More reach from staying active after post</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">11<em> ch.</em></div>
+          <div className="cs-stat-label">Full guide with profile optimization</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            LinkedIn's algorithm decides 80% of a post's distribution within the first hour. It runs every post through a 3-stage filter: spam check, engagement scoring on a 10% network sample, then expanded reach to second-degree connections. Shares carry a 6× multiplier. The most consistent lever is your behavior in the 20 minutes before and after you post.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+
+          <h2>The 3-Stage Filter</h2>
+          <p>
+            Most people treat LinkedIn like a publishing platform. It isn't. It's a distribution system with gates — and if your post doesn't pass each gate, it doesn't move forward.
+          </p>
+
+        </div>
+
+        <div className="cs-stages">
+          {stages.map((s, i) => (
+            <div key={i} className="cs-stage">
+              <div className="cs-stage-num">{s.num}</div>
+              <div>
+                <div className="cs-stage-time">{s.time}</div>
+                <div className="cs-stage-title">{s.title}</div>
+                <div className="cs-stage-body">{s.body}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Engagement Multipliers</h2>
+          <p>
+            Not all engagement is equal. LinkedIn weights different interaction types differently — and understanding the hierarchy changes how you write and who you reach out to after posting.
+          </p>
+        </div>
+
+        <div className="cs-multipliers">
+          {multipliers.map((m, i) => (
+            <div key={i} className={`cs-mult-row ${m.top ? 'top' : ''}`}>
+              <div className="cs-mult-badge">{m.badge}</div>
+              <div>
+                <div className="cs-mult-label">{m.label}</div>
+                <div className="cs-mult-desc">{m.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>What the Algorithm Rewards and Penalizes</h2>
+        </div>
+
+        <div className="cs-two-col">
+          <div className="cs-col-block rewards">
+            <div className="cs-col-heading">Rewards</div>
+            <ul className="cs-col-list">
+              {rewards.map((r, i) => <li key={i}>{r}</li>)}
+            </ul>
+          </div>
+          <div className="cs-col-block penalizes">
+            <div className="cs-col-heading">Penalizes</div>
+            <ul className="cs-col-list">
+              {penalizes.map((r, i) => <li key={i}>{r}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>Winning the First Hour</h2>
+          <p>
+            The first hour isn't just about the post — it's about your account's activity state. LinkedIn weights your authority and engagement momentum in the minutes surrounding your post.
+          </p>
+        </div>
+
+        <div className="cs-checklist-pair">
+          <div className="cs-checklist-block">
+            <div className="cs-checklist-label">Before you post</div>
+            <ul className="cs-checklist-list">
+              {beforePost.map((item, i) => <li key={i}>{item}</li>)}
+            </ul>
+          </div>
+          <div className="cs-checklist-block dark">
+            <div className="cs-checklist-label">After you post</div>
+            <ul className="cs-checklist-list">
+              {afterPost.map((item, i) => <li key={i}>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>Post Format That Performs</h2>
+
+          <h3>The Hook (first 1–2 lines)</h3>
+          <p>
+            Your opening determines whether someone stops scrolling. Use shock, a contrarian take, or a specific number. <em>"I analyzed 10,000 LinkedIn posts, here's what I found"</em> outperforms <em>"Some thoughts on content…"</em> every single time.
+          </p>
+
+          <h3>The Body</h3>
+          <p>
+            Three formats consistently outperform others: a numbered list with specific details per point, a story arc (setup → conflict → resolution → application), or a problem-solution format. Keep paragraphs to one or two sentences with a blank line between each. The sweet spot is 300–800 characters.
+          </p>
+
+          <h3>The Close</h3>
+          <p>
+            End with a specific question rather than a generic one. <em>"What's worked for you?"</em> beats <em>"What do you think?"</em> because it invites a real answer rather than a shrug.
+          </p>
+
+          <div className="cs-callout">
+            Shares at 6× are the single highest-leverage action in the LinkedIn algorithm. Five or more shares in the first hour doesn't just grow reach linearly — it triggers exponential distribution to entirely new networks.
+          </div>
+
+          <h2>Top 5 Mistakes That Kill Reach</h2>
+        </div>
+
+        <div className="cs-findings">
+          <div className="cs-findings-label">5 Mistakes to Avoid</div>
+          <ul className="cs-findings-list">
+            {mistakes.map((m, i) => (
+              <li key={i}>
+                <span className="cs-mistake-num">{m.num}</span>
+                <span className="cs-mistake-title">{m.title}</span>
+                <span className="cs-mistake-body">{m.body}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="cs-download">
+          <div className="cs-download-text">
+            <h3>Download the full guide</h3>
+            <p>All 11 chapters — profile optimization, network strategy, timing by region, and the master checklist.</p>
+          </div>
+          <a
+            href="https://drive.google.com/file/d/1V4ru4qqQ7MQl1Rhw0IJ79oouMAx83Kkn/view?usp=drive_link"
+            target="_blank"
+            rel="noopener"
+            className="cs-download-btn"
+          >
+            Download PDF ↗
+          </a>
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More case studies</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <CaseStudyLinkedIn />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

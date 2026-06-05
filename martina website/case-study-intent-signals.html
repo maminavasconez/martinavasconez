@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Intent Signals for Lead Gen — Martina Vasconez</title>
+<meta name="description" content="How to identify and stack behavioral buying signals to prioritize outbound outreach: job change, technographic, hiring, content intent, E-Rate budget, and social engagement." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+<style>
+  .cs-body { background: #fff; color: #111; }
+
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; line-height: 1.4; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 18px; line-height: 1.2; }
+
+  .cs-callout { background: #f7f7f5; border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; padding: 24px 28px; margin: 36px 0; font-size: 16px; line-height: 1.7; color: #333; }
+
+  /* Signal cards */
+  .cs-signals { display: flex; flex-direction: column; gap: 32px; margin: 40px 0; }
+  .cs-signal { border: 1px solid #e8e8e8; border-radius: 16px; overflow: hidden; }
+  .cs-signal-header { padding: 24px 28px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e8e8e8; }
+  .cs-signal-num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-signal-title { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.02em; }
+  .cs-priority { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+  .cs-priority.highest { background: #111; color: #c6ff33; }
+  .cs-priority.high { background: var(--violet); color: #fff; }
+  .cs-priority.medium { background: #f0f0ee; color: #555; }
+  .cs-priority.high-specific { background: var(--violet); color: #fff; }
+  .cs-priority.qualifying { background: #f7f7f5; color: #777; border: 1px solid #e0e0e0; }
+
+  .cs-signal-why { padding: 20px 28px; border-bottom: 1px solid #e8e8e8; background: #fafaf9; }
+  .cs-signal-why-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .cs-signal-why-text { font-size: 15px; line-height: 1.65; color: #444; }
+
+  .cs-signal-tools { padding: 20px 28px; }
+  .cs-signal-tools-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 14px; }
+  .cs-tool-rows { display: flex; flex-direction: column; gap: 12px; }
+  .cs-tool-row { display: flex; gap: 12px; align-items: flex-start; }
+  .cs-tool-name { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #111; background: #f0f0ee; border: 1px solid #e0e0e0; border-radius: 6px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+  .cs-tool-desc { font-size: 14px; line-height: 1.6; color: #555; }
+
+  /* Stacking rule */
+  .cs-stack { background: #111; border-radius: 16px; padding: 40px; margin: 56px 0; }
+  .cs-stack-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 20px; }
+  .cs-stack-rows { display: flex; flex-direction: column; gap: 14px; }
+  .cs-stack-row { display: flex; align-items: flex-start; gap: 16px; padding: 16px 20px; background: rgba(255,255,255,0.06); border-radius: 10px; }
+  .cs-stack-count { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #c6ff33; min-width: 32px; flex-shrink: 0; line-height: 1.3; }
+  .cs-stack-text { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+  .cs-stack-example { background: rgba(198,255,51,0.08); border: 1px solid rgba(198,255,51,0.2); border-radius: 10px; padding: 20px 24px; margin-top: 20px; }
+  .cs-stack-example-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; margin-bottom: 8px; }
+  .cs-stack-example-text { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.85); }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #e0e0e0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+    .cs-signal-header { flex-direction: column; }
+    .cs-tool-row { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+
+
+function CaseStudyIntentSignals() {
+  const moreProjects = (window.PROJECTS || []).filter((p) => p.caseStudy && p.id !== 'intent-signals').slice(0, 3);
+
+  const signals = [
+  {
+    num: "Signal 01",
+    title: "Job Change",
+    priority: "highest",
+    priorityLabel: "Highest Priority",
+    why: "A new IT Director, Director of Technology, or CIO has a 90-day window where they need to prove themselves. They have political capital, an active mandate to evaluate existing tools, and budget authority. This is the single most reliable buying trigger in B2B.",
+    tools: [
+    { name: "Apollo.io", desc: "Go to People search. Set filters for your target job titles. Apply the \"Changed jobs in last 90 days\" filter under Employment History. Save the search as a list. Apollo updates it automatically as new job changes are detected. Export as CSV with name, title, company, email, and LinkedIn URL." },
+    { name: "Sales Nav", desc: "Open Lead Filters. Set job titles and geography. Under Spotlight, select \"Changed jobs in past 90 days.\" Save as a Lead List and LinkedIn sends weekly alerts for new additions. Install the Apollo Chrome extension to pull verified emails from each result." },
+    { name: "Scraper", desc: "Run a LinkedIn search for your target titles. Open Instant Data Scraper. It auto-detects the list structure. Click Start Crawling and enable pagination to move through multiple pages. Export to CSV, then take names into Apollo or Hunter.io to find verified emails." },
+    { name: "Claude", desc: "Paste your exported contact list (name, title, company, start date) into Claude. Ask it to flag anyone who started their role less than 90 days ago and write a one-sentence email opener per person that references their new role without sounding generic." }]
+
+  },
+  {
+    num: "Signal 02",
+    title: "Technographic",
+    priority: "high",
+    priorityLabel: "High Priority",
+    why: "Districts already running x software have a confirmed device management budget. They are not a cold lead. They are an account already spending money in your category with a vendor relationship that can be displaced. The pitch angle is different per tech.",
+    tools: [
+    { name: "Apollo.io", desc: "Go to Company search. Open the Technologies filter. Search and select x software. Layer on firmographic filters: Industry equals x, Employee count between x and x. Save and export." },
+    { name: "Wappalyzer", desc: "Install the Wappalyzer Chrome extension. Visit any target district website and Wappalyzer shows all detected technologies in the toolbar. For bulk lookups, BuiltWith.com lets you search by technology name and download a list of all sites using it. Cross-reference with Apollo to get contacts." },
+    { name: "Scraper", desc: "Find public procurement portals for your target states (state DOE-approved vendor lists or USAC E-Rate search results). Run Instant Data Scraper and crawl through paginated results. Export with district name, vendor awarded, and contract value. " },
+    { name: "Claude", desc: "Upload or paste your technographic export into Claude. Ask it to categorize each company by likely pain point based on their detected tech stack and suggest a message angle per segment. Use the output to write separate email variants per technology category." }]
+
+  },
+  {
+    num: "Signal 03",
+    title: "Hiring Signal",
+    priority: "medium",
+    priorityLabel: "Medium Priority",
+    why: "When a district posts an IT or operations role, they have approved headcount budget and a growing team. A first-time role in a new function is even stronger. It means they are building out infrastructure that does not yet exist and will need tools to support it.",
+    tools: [
+    { name: "LinkedIn Jobs", desc: "Search for \"IT Director\" OR \"Technology Coordinator\" OR \"Systems Administrator\" in the Jobs tab. Filter by target states, date posted in the past 30 days, and Education Management. Run Instant Data Scraper to extract company name, job title, and posting date into CSV." },
+    { name: "Apollo.io", desc: "In Company search, enable the Hiring Intent filter (available on Professional plan). Set the hiring topic to IT, network administration, or device management roles. Apollo surfaces companies actively posting relevant roles, ranked by hiring volume. Export the company list, then pivot to People search." },
+    { name: "Scraper", desc: "Go to Indeed and run your role plus industry search. Open Instant Data Scraper, which detects the job listing table automatically. Enable pagination and crawl through results pages. Cross-reference company names against your existing HubSpot contacts to exclude duplicates before importing." },
+    { name: "Claude Code", desc: "Ask Claude Code to write a Python script that queries a job board API (JSearch via RapidAPI has a free tier) for K-12 IT job postings in your target states, filters for postings in the last 7 days, and saves company name, title, location, and posting URL to a CSV. Schedule weekly with cron or GitHub Actions." }]
+
+  },
+  {
+    num: "Signal 04",
+    title: "Content Intent",
+    priority: "medium",
+    priorityLabel: "Medium Priority",
+    why: "A district IT team reading your integration page, your device recovery case study, or a competitor comparison is not browsing casually. They are in an active evaluation. Content intent is the clearest signal that someone is in a buying cycle right now, not just loosely aware of the category.",
+    tools: [
+    { name: "Apollo + Bombora", desc: "In the Apollo Company search, open the Buying Intent filter (Professional plan). Search topics such as \"content marketing,\" \"social media agency.\" Apollo via Bombora surfaces companies spiking on these topics across thousands of B2B publisher sites." },
+    { name: "Warmly", desc: "Install Warmly or Clearbit Reveal on your site. These tools de-anonymize website visitors by matching IP addresses to company records. You can see which districts visited your pricing page, integration pages, or case studies. Export visitor logs with company, pages visited, time on page, and visit date." },
+    { name: "G2 Intent", desc: "If your product has a G2 profile, G2 Buyer Intent tracks which companies visited your profile, your category page, or compared you against competitors. Filter by recency (last 30 days) and signal type. Competitor comparison visits are the highest-intent signal. Export company list and match to contacts via Apollo." },
+    { name: "Claude", desc: "Export your website analytics or Warmly visitor log and paste into Claude. Ask it to rank accounts by buying intent based on the pages they visited (pricing page = highest, integration page = high, blog post = low) and write a one-line outreach hook for the top 10." }]
+
+  },
+  {
+    num: "Signal 06",
+    title: "Social Engagement",
+    priority: "qualifying",
+    priorityLabel: "Qualifying (stack with others)",
+    why: "When someone posts publicly about an x pain point, they are broadcasting a problem. This is not a purchase signal on its own, but it validates fit and gives you a direct, non-generic reason to reach out. It works best stacked with a job change or technographic signal.",
+    tools: [
+    { name: "LinkedIn Posts", desc: "In the LinkedIn search bar, type a keyword. Click the Posts tab and sort by Latest. Note the author name, title, and company. Run Instant Data Scraper on the posts results page to pull author names and post snippets into CSV." },
+    { name: "Apollo Ext.", desc: "When you find a relevant post author on LinkedIn, visit their profile. Click the Apollo Chrome extension. Apollo pulls their verified email, phone, title, and company instantly. Click Add to List. The contact goes directly into Apollo, where you can add them to a sequence immediately." },
+    { name: "Scraper", desc: "On a LinkedIn Posts search results page, open Instant Data Scraper. It detects the post feed and extracts the author name, headline, and post snippet. Crawl through several pages and export to CSV. Take author names and companies into Apollo to find verified contact details." },
+    { name: "Claude", desc: "Paste the exported CSV of post authors and snippets into Claude. Ask it to identify the specific pain point each person expressed, score their buying intent from 1 to 5, and write a LinkedIn connection request opener that references what they posted. Prioritize anyone scoring 4 or 5." }]
+
+  }];
+
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Case Study</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag">Case Study</span>
+            <span className="cs-tag-secondary">Lead Gen</span>
+            <span className="cs-tag-secondary">GTM</span>
+            <span className="cs-read-time">12 min read</span>
+          </div>
+          <h1 className="cs-title">
+            5 Intent Signals for <span className="cs-title-accent">Lead Gen</span>
+          </h1>
+          <p className="cs-subtitle">How to identify and stack behavioral buying signals to prioritize outbound outreach. 
+
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">5</div>
+          <div className="cs-stat-label">Signal categories covered</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">3<em>+</em></div>
+          <div className="cs-stat-label">Stacked signals = same-day outreach</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">4</div>
+          <div className="cs-stat-label">Tools per signal with how-to</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            An intent signal is a behavioral data point that suggests a prospect is more likely to buy right now than the average person on a cold list. Instead of reaching out to everyone who fits your ICP, you reach out to the ones showing active signs of need, budget, or evaluation. This covers 6 signal categories with specific tools and step-by-step methods for each, plus a stacking framework for prioritizing who gets same-day attention.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>What is an Intent Signal</h2>
+          <p>
+            An intent signal is a behavioral data point that suggests a prospect is more likely to buy right now than the average person on a cold list. Instead of reaching out to everyone who fits your ICP, you reach out to the ones showing active signs of need, budget, or evaluation.
+          </p>
+        </div>
+
+        <div className="cs-signals">
+          {signals.map((s, i) =>
+          <div key={i} className="cs-signal">
+              <div className="cs-signal-header">
+                <div>
+                  <div className="cs-signal-num">{s.num}</div>
+                  <div className="cs-signal-title">{s.title}</div>
+                </div>
+                <span className={`cs-priority ${s.priority}`}>{s.priorityLabel}</span>
+              </div>
+              <div className="cs-signal-why">
+                <div className="cs-signal-why-label">Why it matters</div>
+                <div className="cs-signal-why-text">{s.why}</div>
+              </div>
+              <div className="cs-signal-tools">
+                <div className="cs-signal-tools-label">How to get it</div>
+                <div className="cs-tool-rows">
+                  {s.tools.map((t, j) =>
+                <div key={j} className="cs-tool-row">
+                      <span className="cs-tool-name">{t.name}</span>
+                      <span className="cs-tool-desc">{t.desc}</span>
+                    </div>
+                )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">
+              Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.
+            </div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 &&
+        <div className="cs-more">
+            <h3 className="cs-more-heading">More case studies</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map((p) =>
+            <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+            )}
+            </div>
+          </div>
+        }
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>);
+
+}
+
+function App() {
+  useReveal();
+  return <CaseStudyIntentSignals />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

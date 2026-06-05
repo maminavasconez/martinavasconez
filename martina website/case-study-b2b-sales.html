@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Experience in B2B Sales — Martina Vasconez</title>
+<meta name="description" content="Nine frameworks for B2B sales: mapping the sale, picking the right entry point, leading with insight, diagnosis-style discovery, building offers, making value concrete, handling objections, follow-up, and next steps." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+
+<style>
+  .cs-body { background: #fff; color: #111; }
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #111; background: #c6ff33; padding: 5px 12px; border-radius: 4px; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 32px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; line-height: 1.4; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 60px 0 16px; line-height: 1.2; }
+
+  /* Framework cards */
+  .cs-frameworks { display: flex; flex-direction: column; gap: 32px; margin: 40px 0; }
+  .cs-fw { border: 1px solid #e8e8e8; border-radius: 16px; overflow: hidden; }
+  .cs-fw-header { padding: 22px 28px 18px; border-bottom: 1px solid #e8e8e8; display: flex; align-items: flex-start; gap: 16px; }
+  .cs-fw-num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #fff; background: #111; border-radius: 6px; padding: 4px 10px; flex-shrink: 0; margin-top: 3px; }
+  .cs-fw-title { font-size: 20px; font-weight: 700; color: #111; letter-spacing: -0.02em; }
+  .cs-fw-body { padding: 20px 28px; border-bottom: 1px solid #e8e8e8; background: #fafaf9; }
+  .cs-fw-body-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .cs-fw-body-text { font-size: 15px; line-height: 1.7; color: #444; }
+  .cs-fw-example { padding: 20px 28px; }
+  .cs-fw-example-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); margin-bottom: 14px; }
+  .cs-fw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cs-fw-msg { border-radius: 8px; padding: 14px 16px; }
+  .cs-fw-msg.weak { background: #f7f7f5; border: 1px solid #e8e8e8; }
+  .cs-fw-msg.strong { background: #111; }
+  .cs-fw-msg-label { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .cs-fw-msg.weak .cs-fw-msg-label { color: #aaa; }
+  .cs-fw-msg.strong .cs-fw-msg-label { color: #c6ff33; }
+  .cs-fw-msg-text { font-size: 13px; line-height: 1.6; font-style: italic; }
+  .cs-fw-msg.weak .cs-fw-msg-text { color: #666; }
+  .cs-fw-msg.strong .cs-fw-msg-text { color: rgba(255,255,255,0.85); }
+
+  /* Checklist items */
+  .cs-fw-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .cs-fw-list li { font-size: 14px; line-height: 1.55; color: #444; padding-left: 18px; position: relative; }
+  .cs-fw-list li::before { content: "→"; position: absolute; left: 0; color: var(--violet); font-size: 12px; }
+
+  /* Books */
+  .cs-books { display: flex; flex-direction: column; gap: 16px; margin: 28px 0 56px; }
+  .cs-book { display: flex; gap: 18px; align-items: flex-start; padding: 20px 24px; background: #f7f7f5; border-radius: 12px; }
+  .cs-book-num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #fff; background: var(--violet); border-radius: 6px; padding: 4px 10px; flex-shrink: 0; margin-top: 2px; }
+  .cs-book-title { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 4px; }
+  .cs-book-desc { font-size: 14px; line-height: 1.6; color: #555; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-fw-pair { grid-template-columns: 1fr; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function CaseStudyB2BSales() {
+  const moreProjects = (window.PROJECTS || []).filter(p => p.caseStudy && p.id !== 'b2b-sales').slice(0, 3);
+
+  const frameworks = [
+    {
+      num: "Framework 1",
+      title: "Map the sale before starting outreach",
+      body: "Before reaching out to a company, map the sale first. Who is the company, who feels the problem, who owns budget, who could block the deal, why would they care right now, and what action should follow the first touch?",
+      weak: "Hi, we help schools manage devices.",
+      strong: "I noticed your district manages devices across multiple campuses. A lot of IT teams are trying to reduce the time spent locating missing student devices while keeping location access controlled. Is that something your team is reviewing this year?",
+    },
+    {
+      num: "Framework 2",
+      title: "Pick the right entry point",
+      body: "Think about entry points in three layers: the person feeling the pain, the person managing the process, and the person approving spend. The first conversation should uncover the decision path, not just confirm interest.",
+      list: ["Who else would need to weigh in?", "Has your team bought something like this before?", "What would make this worth bringing to leadership?", "What would block this internally?", "Is this tied to a current initiative?"],
+    },
+    {
+      num: "Framework 3",
+      title: "Lead with insight",
+      body: "The easiest way to stand out is to bring a useful observation before asking for time. A pattern in the industry, a gap in their funnel, a missed opportunity tied to their current setup.",
+      weak: "Would love to show you how we can help with outbound.",
+      strong: "I noticed your team is hiring SDRs while also running paid campaigns to the same audience. A common issue at this stage is that paid and outbound touch the same prospects without one clear story. I had a quick idea for tightening that handoff.",
+    },
+    {
+      num: "Framework 4",
+      title: "Treat discovery like diagnosis",
+      body: "A good sales call should feel diagnostic. Understand the current situation, the desired outcome, the cost of the gap, and the conditions that would make the buyer act.",
+      list: ["Current state: what is happening now?", "Problem: what is not working?", "Impact: what is this costing the team?", "Priority: why does it matter now?", "Decision: who needs to be involved?", "Next step: what should happen after the call?"],
+    },
+    {
+      num: "Framework 5",
+      title: "Build the offer around a specific pain",
+      body: "A weak offer makes everything harder. The offer should name the buyer, the problem, the process, and the outcome clearly enough that explaining it does not require a pitch.",
+      weak: "We provide PPC strategy for B2B companies.",
+      strong: "We build Google Ads strategies for B2B service companies already getting traffic but not turning enough of it into qualified sales conversations. The process covers keyword research, competitor analysis, landing page recommendations, conversion tracking, campaign structure, and a 30-day testing plan.",
+    },
+    {
+      num: "Framework 6",
+      title: "Make the value concrete",
+      body: "B2B buyers care about what changes after the purchase. Features need to be translated into business value using a simple chain: what it is, what it does, why the buyer should care.",
+      list: ["Feature: automated lead enrichment → Business value: sales team spends less time researching accounts", "Feature: real-time device location → Business value: IT teams respond faster during incidents", "Feature: CRM cleanup through Clay → Business value: campaigns avoid customers, active deals, bad emails", "Feature: call recording analysis → Business value: managers coach on real buyer objections"],
+    },
+    {
+      num: "Framework 7",
+      title: "Treat objections as information",
+      body: "Objections show what the buyer has not resolved yet. The goal is to identify which objection you are actually handling before responding.",
+      weak: "We actually have a lot of features, and compared to competitors it is a good price.",
+      strong: "When you say expensive, are you comparing it to another vendor, your current budget, or the value you expect to get from it?",
+    },
+    {
+      num: "Framework 8",
+      title: "Keep the follow-up useful",
+      body: "Follow-up is where many deals disappear. A good follow-up answers a concern from the call, clarifies the business case, shares a relevant example, or gives the champion something to forward internally.",
+      weak: "Just checking in.",
+      strong: "I was thinking about what you mentioned about lead quality dropping after handoff. I pulled together three ways teams usually fix that before adding more spend.",
+    },
+    {
+      num: "Framework 9",
+      title: "Make the next step specific",
+      body: "Interest disappears when the next step is vague. A clear next step needs a specific action, a specific person, a specific date, and a clear reason.",
+      weak: "I'll send over some info and we can go from there.",
+      strong: "Based on what we discussed, the next useful step would be a 30-minute call with you and your RevOps lead to walk through the CRM handoff and see if this would actually fit. Would Tuesday or Wednesday work?",
+    },
+  ];
+
+  const books = [
+    { num: "01", title: "Never Split the Difference by Chris Voss", desc: "One of my favorites for negotiation. It teaches you how to slow down, listen better, label emotions, and ask sharper questions. Useful for every part of a sales conversation where emotions are involved." },
+    { num: "02", title: "$100M Offers by Alex Hormozi", desc: "Makes you think harder about the offer itself. A lot of sales problems are actually offer problems. Useful for understanding how to package value, name the problem, and make the decision easier for the right buyer." },
+    { num: "03", title: "The 48 Laws of Power by Robert Greene", desc: "Useful for understanding status, incentives, positioning, and how people behave when power is involved. B2B deals often have internal politics, hidden objections, and people protecting their own priorities." },
+    { num: "04", title: "The Prince by Niccolo Machiavelli", desc: "Read it as a lens for understanding human behavior inside institutions. In B2B sales, decisions rarely happen in a clean, purely logical way. This helps you pay closer attention to those layers." },
+    { num: "05", title: "Gap Selling by Keenan", desc: "Practical for discovery. Helps you think about the gap between the buyer's current state and their desired future state, which is the foundation of a good sales conversation." },
+    { num: "06", title: "Influence by Robert Cialdini", desc: "A classic for understanding persuasion, trust, social proof, authority, scarcity, and decision-making. Explains why people say yes, why they hesitate, and what makes an offer feel credible." },
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Case Study</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag">Case Study</span>
+            <span className="cs-tag-secondary">Growth</span>
+            <span className="cs-tag-secondary">Sales</span>
+            <span className="cs-read-time">15 min read</span>
+          </div>
+          <h1 className="cs-title">
+            My Experience in <span className="cs-title-accent">B2B Sales</span>
+          </h1>
+          <p className="cs-subtitle">
+            Nine frameworks for B2B sales built from experience: mapping the sale, picking the right entry point, leading with insight, running diagnosis-style discovery, building offers, making value concrete, handling objections, follow-up, and next steps.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">9</div>
+          <div className="cs-stat-label">Frameworks covered</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">6</div>
+          <div className="cs-stat-label">Book recommendations</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">7<em>+</em></div>
+          <div className="cs-stat-label">Decision makers in enterprise deals</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">TL;DR</div>
+          <div className="cs-tldr-text">
+            Good B2B sales is structured, specific, and practical. Most deals are shaped before the closing part ever happens: in the research, the list quality, the entry point, the first message, the offer, the questions, the follow-up, and the way the next step is handled. These nine frameworks are what I use.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <p>
+            B2B sales taught me that most deals are shaped before the closing part ever happens. They are shaped in the research, the list quality, the entry point, the first message, the offer, the questions, the follow-up, and the way the next step is handled.
+          </p>
+          <p>
+            A lot of people talk about sales like it is a personality trait. My experience has been different. The best B2B sales work is structured, specific, and practical. B2B is also different because you are rarely selling to one person. Even when one person is your main contact, there are usually others involved: the person feeling the pain, the person who owns the process, the person approving spend, the person checking risk, and the person who will actually use the solution.
+          </p>
+        </div>
+
+        <div className="cs-frameworks">
+          {frameworks.map((fw, i) => (
+            <div key={i} className="cs-fw">
+              <div className="cs-fw-header">
+                <span className="cs-fw-num">{fw.num}</span>
+                <div className="cs-fw-title">{fw.title}</div>
+              </div>
+              <div className="cs-fw-body">
+                <div className="cs-fw-body-label">How I think about it</div>
+                <div className="cs-fw-body-text">{fw.body}</div>
+                {fw.list && (
+                  <ul className="cs-fw-list">
+                    {fw.list.map((item, j) => <li key={j}>{item}</li>)}
+                  </ul>
+                )}
+              </div>
+              {(fw.weak && fw.strong) && (
+                <div className="cs-fw-example">
+                  <div className="cs-fw-example-label">Example</div>
+                  <div className="cs-fw-pair">
+                    <div className="cs-fw-msg weak">
+                      <div className="cs-fw-msg-label">Weak</div>
+                      <div className="cs-fw-msg-text">"{fw.weak}"</div>
+                    </div>
+                    <div className="cs-fw-msg strong">
+                      <div className="cs-fw-msg-label">Stronger</div>
+                      <div className="cs-fw-msg-text">"{fw.strong}"</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>Books I would recommend</h2>
+          <p>These cover different parts of the sales skill set: negotiation, offers, human behavior, power, persuasion, and discovery.</p>
+        </div>
+
+        <div className="cs-books">
+          {books.map(b => (
+            <div key={b.num} className="cs-book">
+              <span className="cs-book-num">{b.num}</span>
+              <div>
+                <div className="cs-book-title">{b.title}</div>
+                <div className="cs-book-desc">{b.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.</div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More case studies</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <CaseStudyB2BSales />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

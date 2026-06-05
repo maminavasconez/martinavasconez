@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Human-Centered Content Strategy for an HR Software Company — Martina Vasconez</title>
+<meta name="description" content="Built a contributor-led content strategy for an HR software blog: expert authorship, E-E-A-T signals, author hubs, and a +7 DR increase." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+
+<style>
+  .cs-body { background: #fff; color: #111; }
+  .cs-hero { padding: 110px 0 64px; border-bottom: 1px solid #e8e8e8; }
+  .cs-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+  .cs-crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .cs-crumb a { color: #888; text-decoration: none; }
+  .cs-crumb a:hover { color: #111; }
+  .cs-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .cs-tag-secondary { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--violet); padding: 5px 12px; border-radius: 4px; }
+  .cs-read-time { font-size: 13px; color: #888; }
+  .cs-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; color: #111; margin-bottom: 22px; }
+  .cs-title-accent { color: var(--violet); }
+  .cs-subtitle { font-size: 19px; line-height: 1.6; color: #555; margin-bottom: 36px; max-width: 58ch; }
+  .cs-pub-row { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #888; }
+  .cs-pub-name { font-weight: 600; color: #111; }
+
+  .cs-stats { max-width: 800px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e8e8e8; }
+  .cs-stat { padding: 28px 0; border-right: 1px solid #e8e8e8; padding-right: 24px; }
+  .cs-stat:first-child { padding-left: 0; }
+  .cs-stat + .cs-stat { padding-left: 24px; }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #111; line-height: 1; margin-bottom: 6px; }
+  .cs-stat-value em { font-style: normal; color: var(--violet); }
+  .cs-stat-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+
+  .cs-article { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  .cs-tldr { background: #111; border-radius: 16px; padding: 32px 36px; margin: 56px 0; }
+  .cs-tldr-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 14px; }
+  .cs-tldr-text { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+
+  .cs-prose { font-size: 17px; line-height: 1.82; color: #222; }
+  .cs-prose p { margin-bottom: 22px; }
+  .cs-prose h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #111; margin: 52px 0 16px; line-height: 1.2; }
+
+  /* Steps */
+  .cs-steps { display: flex; flex-direction: column; margin: 32px 0 48px; }
+  .cs-step { display: flex; gap: 28px; position: relative; padding-bottom: 28px; }
+  .cs-step:last-child { padding-bottom: 0; }
+  .cs-step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 40px; }
+  .cs-step-num { width: 40px; height: 40px; border-radius: 50%; background: #111; color: #c6ff33; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cs-step-line { flex: 1; width: 1px; background: #e8e8e8; margin-top: 8px; }
+  .cs-step:last-child .cs-step-line { display: none; }
+  .cs-step-body { padding-top: 8px; flex: 1; }
+  .cs-step-title { font-size: 16px; font-weight: 700; color: #111; letter-spacing: -0.015em; margin-bottom: 6px; }
+  .cs-step-text { font-size: 15px; line-height: 1.7; color: #555; }
+
+  /* Impact grid */
+  .cs-impacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 40px; }
+  .cs-impact { background: #f7f7f5; border-radius: 10px; padding: 14px 18px; font-size: 14px; color: #333; display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
+  .cs-impact-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet); flex-shrink: 0; margin-top: 5px; }
+
+  /* Results */
+  .cs-results-dark { background: #111; border-radius: 16px; padding: 40px; margin: 56px 0; }
+  .cs-results-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c6ff33; margin-bottom: 24px; }
+  .cs-results-list { list-style: none; padding: 0; margin: 0; }
+  .cs-results-list li { padding: 12px 0 12px 28px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; color: #fff; font-size: 16px; line-height: 1.5; }
+  .cs-results-list li:last-child { border-bottom: none; }
+  .cs-results-list li::before { content: "→"; position: absolute; left: 0; color: #c6ff33; font-size: 14px; }
+
+  .cs-divider { height: 1px; background: #e8e8e8; margin: 56px 0; }
+
+  .cs-author { background: #f7f7f5; border-radius: 16px; padding: 36px 40px; display: flex; gap: 28px; align-items: flex-start; margin: 64px 0; }
+  .cs-author-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+  .cs-author-label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .cs-author-name { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .cs-author-bio { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 16px; }
+  .cs-author-links { display: flex; gap: 16px; }
+  .cs-author-links a { font-size: 13px; font-weight: 600; color: var(--violet); text-decoration: none; }
+  .cs-author-links a:hover { text-decoration: underline; }
+
+  .cs-more { margin: 80px 0 40px; }
+  .cs-more-heading { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 28px; }
+  .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cs-more-card { background: #111; border-radius: 14px; padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform 200ms ease; }
+  .cs-more-card:hover { transform: translateY(-3px); }
+  .cs-more-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c6ff33; }
+  .cs-more-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; flex: 1; }
+  .cs-more-metric { font-size: 12px; color: rgba(255,255,255,0.4); font-family: "JetBrains Mono", monospace; }
+  .cs-return { display: flex; justify-content: center; padding: 0 0 100px; }
+
+  @media (max-width: 720px) {
+    .cs-hero-inner, .cs-article { padding: 0 22px; }
+    .cs-stats { padding: 0 22px; grid-template-columns: 1fr; }
+    .cs-stat { border-right: none; border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+    .cs-stat:last-child { border-bottom: none; }
+    .cs-impacts { grid-template-columns: 1fr; }
+    .cs-author { flex-direction: column; padding: 28px; }
+    .cs-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body class="cs-body">
+<div id="root"></div>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;box-shadow:0 0 10px var(--lime),0 0 20px rgba(198,255,51,0.6);animation:pulse 1.5s ease-in-out infinite;`;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+
+function ProjectHumanContentStrategy() {
+  const moreProjects = (window.PROJECTS || [])
+    .filter(p => p.id !== 'human-content-strategy' && (p.caseStudyUrl || p.caseStudy))
+    .slice(0, 3);
+
+  const steps = [
+    { num: "01", title: "Invite expert contributors", text: "Reached out to resume writers, career experts, workplace consultants, and professionals with experience in recruiting, job search, and employee communication." },
+    { num: "02", title: "Create structured outlines", text: "Each article had a clear angle, search intent, and editorial direction before a contributor started writing. Structure came from the content team; expertise came from the contributor." },
+    { num: "03", title: "Edit for brand voice and clarity", text: "Contributor drafts were edited to maintain brand voice, clarity, and consistency while keeping the expert's perspective intact." },
+    { num: "04", title: "Build author profiles", text: "Added author bios, headshots, and LinkedIn links to every contributor so readers could understand who was behind the advice and why their perspective mattered." },
+    { num: "05", title: "Create an author hub", text: "Built a dedicated section where readers could explore contributor backgrounds and browse articles by author, connecting expertise to content." },
+    { num: "06", title: "Connect authors to articles across the blog", text: "Linked author profiles to all relevant articles so search engines and readers could see the full scope of each contributor's content." },
+  ];
+
+  const impacts = [
+    "Topical authority",
+    "Reader confidence",
+    "Content credibility",
+    "E-E-A-T signals",
+    "Authorship recognition",
+    "Editorial consistency",
+    "Internal linking between authors and topics",
+    "Trust around sensitive HR and career topics",
+  ];
+
+  return (
+    <>
+      <Nav active="work" />
+
+      <header className="cs-hero">
+        <div className="cs-hero-inner">
+          <div className="cs-crumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="work.html">Work</a>
+            <span>/</span>
+            <span>Project</span>
+          </div>
+          <div className="cs-tag-row">
+            <span className="cs-tag-secondary">SEO & PR</span>
+            <span className="cs-tag-secondary">Content</span>
+            <span className="cs-read-time">5 min read</span>
+          </div>
+          <h1 className="cs-title">
+            Human-Centered Content Strategy for an <span className="cs-title-accent">HR Software Company</span>
+          </h1>
+          <p className="cs-subtitle">
+            Built a contributor-led content strategy to strengthen E-E-A-T signals, make authorship visible, and help an HR software blog feel like a real expert resource rather than generic content.
+          </p>
+          <div className="cs-pub-row">
+            <span>By <span className="cs-pub-name">Martina Vasconez</span></span>
+            <span>·</span>
+            <span>Growth and Marketing Lead</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="cs-stats">
+        <div className="cs-stat">
+          <div className="cs-stat-value">+7</div>
+          <div className="cs-stat-label">DR increase</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">8</div>
+          <div className="cs-stat-label">Trust signals improved</div>
+        </div>
+        <div className="cs-stat">
+          <div className="cs-stat-value">6</div>
+          <div className="cs-stat-label">Steps in the system</div>
+        </div>
+      </div>
+
+      <article className="cs-article">
+
+        <div className="cs-tldr">
+          <div className="cs-tldr-label">Quick take</div>
+          <div className="cs-tldr-text">
+            An HR software blog with strong SEO potential but weak authorship signals. Built a contributor-led system: structured outlines, expert guest contributors, author bios, headshots, LinkedIn links, an author hub, and internal linking between profiles and articles. The result was a blog that felt backed by real experience, not just published for search.
+          </div>
+        </div>
+
+        <div className="cs-prose">
+          <h2>The problem</h2>
+          <p>
+            The blog had strong SEO potential, but the authorship signals were not strong enough. The content covered HR, hiring, resumes, workplace topics, and career guidance, but the blog needed clearer proof that real experts were behind the advice.
+          </p>
+          <p>
+            For an HR software company, this matters because trust is part of the product experience. If the content feels generic, the brand feels generic too.
+          </p>
+
+          <h2>The process</h2>
+        </div>
+
+        <div className="cs-steps">
+          {steps.map(s => (
+            <div key={s.num} className="cs-step">
+              <div className="cs-step-left">
+                <div className="cs-step-num">{s.num}</div>
+                <div className="cs-step-line"></div>
+              </div>
+              <div className="cs-step-body">
+                <div className="cs-step-title">{s.title}</div>
+                <div className="cs-step-text">{s.text}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-prose">
+          <h2>What this improved</h2>
+          <p>By making expert experience more visible throughout the content experience, the strategy improved multiple signals at once.</p>
+        </div>
+
+        <div className="cs-impacts">
+          {impacts.map((item, i) => (
+            <div key={i} className="cs-impact">
+              <div className="cs-impact-dot"></div>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="cs-results-dark">
+          <div className="cs-results-label">Results</div>
+          <ul className="cs-results-list">
+            <li>+7 DR increase, strengthening the site's authority over time</li>
+            <li>Improved Google authorship recognition and E-E-A-T signals</li>
+            <li>Blog shifted from generic-feeling content to a real expert-led HR resource</li>
+            <li>Contributor network built across resume writing, career coaching, recruiting, and workplace communication</li>
+            <li>Author hub created so readers could explore contributor backgrounds and browse by author</li>
+          </ul>
+        </div>
+
+        <div className="cs-prose">
+          <h2>The lesson</h2>
+          <p>
+            Content performance is not only about publishing more articles. For an HR software company, strong content needs expert input, clear structure, visible authorship, and trust signals that help both users and search engines understand why the content should be taken seriously.
+          </p>
+        </div>
+
+        <div className="cs-divider"></div>
+
+        <div className="cs-author">
+          <div className="cs-author-avatar">
+            <img src="author.jpg" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', display: 'block' }} alt="Martina Vasconez" />
+          </div>
+          <div>
+            <div className="cs-author-label">Written by</div>
+            <div className="cs-author-name">Martina Vasconez</div>
+            <div className="cs-author-bio">Strategist, creator, and entrepreneur with a background in growth, marketing, storytelling, and design.</div>
+            <div className="cs-author-links">
+              <a href="https://www.linkedin.com/in/martina-vasconez-579732193" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:martinavasconez@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        {moreProjects.length > 0 && (
+          <div className="cs-more">
+            <h3 className="cs-more-heading">More projects</h3>
+            <div className="cs-more-grid">
+              {moreProjects.map(p => (
+                <a key={p.id} href={p.caseStudyUrl || `project.html?id=${p.id}`} className="cs-more-card">
+                  <div className="cs-more-tag">{p.cat}</div>
+                  <div className="cs-more-title">{p.title}</div>
+                  <div className="cs-more-metric">{p.metric}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </article>
+
+      <div className="cs-return">
+        <a href="work.html" className="btn btn-primary">Return to work</a>
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  useReveal();
+  return <ProjectHumanContentStrategy />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

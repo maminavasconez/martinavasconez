@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — Martina Vasconez</title>
+<meta name="description" content="Privacy Policy for Martina Vasconez's website." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo.png" type="image/png" />
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+// Wrap words in headers (but not if they already have color styling)
+function wrapHeaderWords() {
+  const headers = document.querySelectorAll('h1, h2, h3');
+  headers.forEach(header => {
+    if (header.dataset.wrapped) return;
+    header.dataset.wrapped = 'true';
+    
+    // Skip if header already has styled spans (like martina.)
+    if (header.querySelector('span[style*="color"]')) {
+      return;
+    }
+    
+    const text = header.textContent;
+    const words = text.split(/(\s+)/);
+    header.innerHTML = words.map(word => {
+      if (word.trim() === '') return word;
+      return `<span class="word">${word}</span>`;
+    }).join('');
+  });
+}
+
+// Wrap on load and after React renders
+document.addEventListener('DOMContentLoaded', wrapHeaderWords);
+setTimeout(wrapHeaderWords, 100);
+setTimeout(wrapHeaderWords, 500);
+
+// Cursor dot
+document.addEventListener('mousemove', (e) => {
+  const dot = document.querySelector('[data-cursor-dot]') || (() => {
+    const d = document.createElement('div');
+    d.setAttribute('data-cursor-dot', 'true');
+    d.style.cssText = `
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--lime);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      box-shadow: 0 0 10px var(--lime), 0 0 20px rgba(198, 255, 51, 0.6);
+      animation: pulse 1.5s ease-in-out infinite;
+    `;
+    document.body.appendChild(d);
+    return d;
+  })();
+  dot.style.left = (e.clientX - 6) + 'px';
+  dot.style.top = (e.clientY - 6) + 'px';
+});
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { Nav, Footer } = window;
+
+function PrivacyPolicy() {
+  return (
+    <>
+      <Nav active="privacy" />
+      
+      <main style={{ paddingTop: 120, paddingBottom: 0 }}>
+        <div className="container" style={{ maxWidth: 760, marginBottom: 100 }}>
+          <h1 style={{ fontSize: 'clamp(48px, 8vw, 96px)', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 0.95, marginBottom: 56 }}>
+            Privacy Policy
+          </h1>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 56, paddingBottom: 24, borderBottom: '1px solid var(--line)' }}>
+            <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--muted)' }}>Last updated</span>
+            <span style={{ fontSize: 16, fontWeight: 500, color: 'var(--ink)' }}>May 27, 2026</span>
+          </div>
+
+          <article style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--ink)' }}>
+            <section style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 16, marginTop: 0 }}>Information Collection</h2>
+              <p style={{ margin: 0, marginBottom: 12 }}>This website does not collect personal information through forms, account creation, or direct submissions.</p>
+              <p style={{ margin: 0 }}>The only personal information you may choose to share is through a third-party meeting link if you decide to book a call. Any information entered there, such as your name, email address, or meeting details, is handled by the scheduling platform according to its own privacy policy.</p>
+            </section>
+
+            <section style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 16, marginTop: 0 }}>Technical Information</h2>
+              <p style={{ margin: 0 }}>This website may collect basic technical information through standard website tools, such as browser type, device information, pages visited, or general analytics data. This information is used only to understand website performance and improve the user experience.</p>
+            </section>
+
+            <section style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 16, marginTop: 0 }}>Data Sharing</h2>
+              <p style={{ margin: 0 }}>This website does not sell personal information.</p>
+            </section>
+
+            <section style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 16, marginTop: 0 }}>Third-Party Links</h2>
+              <p style={{ margin: 0 }}>This website may contain links to third-party websites or tools. I am not responsible for the privacy practices of those external platforms.</p>
+            </section>
+
+            <section style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 16, marginTop: 0 }}>Contact</h2>
+              <p style={{ margin: 0 }}>For any questions about this Privacy Policy, you can contact me at: <a href="mailto:martinavasconez@gmail.com" style={{ color: 'var(--violet)', textDecoration: 'none', fontWeight: 500, transition: 'color 200ms ease' }}>martinavasconez@gmail.com</a></p>
+            </section>
+          </article>
+        </div>
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<PrivacyPolicy />);
+</script>
+</body>
+</html>
